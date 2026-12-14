@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">学了个游戏·ئاتا-ئانا نەشرى</string>
+    <string name="brand_short">学了个游戏</string>
+
+    <!-- Common -->
+    <string name="common_cancel">بىكار قىلىش</string>
+    <string name="common_back">قايتىش</string>
+    <string name="common_retry">قايتا سىناش</string>
+    <string name="common_refresh">يېڭىلاش</string>
+
+    <!-- Language Picker -->
+    <string name="lang_btn">تىل</string>
+    <string name="lang_dialog_title">ئەپ تىلى</string>
+    <string name="lang_follow_system">سىستېما تىلىغا ئەگىشىش</string>
+
+    <!-- ParentHomeActivity -->
+    <string name="home_add_device">ئۈسكۈنە قوشۇش</string>
+    <string name="home_section_devices">ئۈسكۈنىلەر</string>
+    <string name="home_no_wifi">Wi-Fi غا ئۇلانمىغان</string>
+    <string name="home_scanning">ئۈسكۈنىلەر ئىزدەۋاتىدۇ…</string>
+    <string name="home_online_count">%1$d ئونلايىن</string>
+    <string name="home_total_count">جەمئىي %1$d</string>
+    <string name="home_empty_title">تېخى ئۈسكۈنە تېپىلمىدى</string>
+    <string name="home_manual_ip_btn">IP نى قولدا كىرگۈزۈش</string>
+    <string name="home_badge_online">ئونلايىن</string>
+    <string name="home_badge_offline">ئوفلايىن</string>
+    <string name="home_badge_pinned">مۇقىملانغان</string>
+    <string name="home_type_tv">تېلېۋىزور</string>
+    <string name="home_type_mobile">تاختا كومپيۇتېر / تېلېفون</string>
+    <string name="home_questions_count">%1$d سوئال</string>
+    <string name="home_manual_dialog_title">ئۈسكۈنە قوشۇش</string>
+    <string name="home_manual_hint_local">192.168.1.88</string>
+    <string name="home_manual_hint_any">IP ياكى دائىملىق ئىسىم، مەسىلەن 192.168.1.88</string>
+    <string name="home_manual_connect">ئۇلاش</string>
+    <string name="home_manual_err_local">پەقەت يەرلىك تور IP ئادرېسلىرى قوللىنىلىدۇ</string>
+    <string name="home_manual_err_any">ئىناۋەتلىك IP ئادرېسى ياكى دائىملىق ئىسىم كىرگۈزۈڭ</string>
+    <string name="home_connecting">%1$s غا ئۇلىنىۋاتىدۇ…</string>
+    <string name="home_connected">\"%1$s\" غا ئۇلاندى</string>
+    <string name="home_connect_failed">%1$s غا ئۇلانغىلى بولمىدى. ئۈسكۈنىدە 学了个游戏 نىڭ ئېچىلغانلىقىنى جەزملەشتۈرۈڭ.</string>
+
+    <!-- DeviceConsoleViews -->
+    <string name="console_copy_url">ئادرېس نۇسخىلاش</string>
+    <string name="console_offline_title">\"%1$s\" غا ئۇلانغىلى بولمىدى</string>
+    <string name="console_offline_desc">ئۈسكۈنىدە 学了个游戏 نىڭ ئېچىلغانلىقىنى ۋە تورغا ئۇلانغانلىقىنى جەزملەشتۈرۈڭ</string>
+    <string name="console_fix_perms">ئىجازەتنى ئوڭلاش</string>
+
+    <!-- AdbWizardViews -->
+    <string name="adb_title">سىمسىز ئورۇنلاشتۇرۇش</string>
+    <string name="adb_section_target">نىشان ئۈسكۈنە</string>
+    <string name="adb_section_action">مەشغۇلات</string>
+    <string name="adb_guide_title">ئۈسكۈنە ئۇلىنىشىنى قانداق ئېچىش</string>
+    <string name="adb_ip_label">ئۈسكۈنە IP</string>
+    <string name="adb_ip_hint">مەسىلەن 192.168.31.66</string>
+    <string name="adb_scan_btn">ئۈسكۈنە سىكانىرلاش</string>
+    <string name="adb_mode_install">ئورۇنلاشتۇرۇش ۋە ئىجازەت بېرىش</string>
+    <string name="adb_mode_fix">پەقەت ئىجازەتنى ئوڭلاش</string>
+    <string name="adb_version_label">نەشرى</string>
+    <string name="adb_src_tv">تېلېۋىزور / قۇتا نەشرى</string>
+    <string name="adb_src_mobile">تېلېفون / تاختا كومپيۇتېر نەشرى</string>
+    <string name="adb_src_local">يەرلىك APK ھۆججىتى…</string>
+    <string name="adb_local_selected">تاللانغىنى: %1$s</string>
+    <string name="adb_btn_start_install">ئورۇنلاشتۇرۇشنى باشلاش</string>
+    <string name="adb_btn_start_fix">ئوڭلاشنى باشلاش</string>
+    <string name="adb_btn_running">ئىجرا قىلىنىۋاتىدۇ…</string>
+    <string name="adb_progress_title">ئىلگىرىلەش</string>
+    <string name="adb_approval_banner">ئۈسكۈنە ئېكرانىدا \"ھەمىشە رۇخسەت قىلىش\" نى بېسىڭ</string>
+    <string name="adb_open_console">باشقۇرۇش تاختىسىنى ئېچىش</string>
+    <string name="adb_candidate_not_installed"> · ئورۇنلاشتۇرۇلمىغان</string>
+    <string name="adb_toast_filled">%1$s تولدۇرۇلدى</string>
+    <string name="adb_state_running">ئىجرا قىلىنىۋاتىدۇ</string>
+    <string name="adb_state_ok">تامام</string>
+    <string name="adb_state_warn">ئەسكەرتىش</string>
+    <string name="adb_state_fail">مەغلۇپ بولدى</string>
+
+    <!-- ParentUpdater -->
+    <string name="updater_new_version">يېڭى نەشرى v%1$s</string>
+    <string name="updater_current_and_notes">ھازىرقى v%1$s\n\n%2$s\n\nيېڭىلاش ساقلانغان ئۈسكۈنىلەرنى ساقلاپ قالىدۇ.</string>
+    <string name="updater_default_notes">تەجرىبە ياخشىلاش ۋە خاتالىق ئوڭلاش</string>
+    <string name="updater_btn_download_pgyer">چۈشۈرۈش (Pgyer)</string>
+    <string name="updater_btn_download">چۈشۈرۈش</string>
+    <string name="updater_btn_later">كېيىن</string>
+    <string name="updater_btn_details">تەپسىلاتى</string>
+    <string name="updater_btn_dismiss">يېپىش</string>
+    <string name="updater_badge_available">يېڭىلاش</string>
+    <string name="updater_keep_devices">يېڭىلاش ساقلانغان ئۈسكۈنىلەرنى ساقلاپ قالىدۇ</string>
+    <string name="updater_no_browser_copied">توركۆرگۈ تېپىلمىدى؛ چۈشۈرۈش ئۇلانمىسى نۇسخىلاندى</string>
+</resources>

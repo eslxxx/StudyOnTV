@@ -9,7 +9,7 @@ import java.util.Locale
 /**
  * 家长端独立 App 的轻量多语言运行时（零三方依赖，遵守双权限红线）：
  * - 默认 `"system"` 跟随手机系统语言；
- * - 家长可在首页语言菜单手动切换为 12 种语言之一并持久化。
+ * - 家长可在首页语言菜单手动切换为 13 种语言之一并持久化。
  */
 object ParentLocale {
     private const val PREF_FILE = "sotv_parent_prefs"
@@ -30,7 +30,8 @@ object ParentLocale {
         Option("de", "Deutsch"),
         Option("ru", "Русский"),
         Option("th", "ไทย"),
-        Option("id", "Bahasa Indonesia")
+        Option("id", "Bahasa Indonesia"),
+        Option("ug", "ئۇيغۇرچە")
     )
 
     val SUPPORTED = OPTIONS.map { it.code }
@@ -100,6 +101,8 @@ object ParentLocale {
         Locale.setDefault(target)
         val cfg = Configuration(base.resources.configuration)
         cfg.setLocale(target)
+        // 部分旧 ROM 的 ICU 不把 ug 识别为 RTL，显式指定阿拉伯语的布局方向
+        if (setting == "ug") cfg.setLayoutDirection(java.util.Locale("ar"))
         return base.createConfigurationContext(cfg)
     }
 }
