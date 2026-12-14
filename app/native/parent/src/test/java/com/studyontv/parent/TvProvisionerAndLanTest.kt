@@ -28,7 +28,7 @@ class TvProvisionerAndLanTest {
 
     @Test
     fun parsePrivateLanHostHandlesPrefixesPathsAndPorts() {
-        assertEquals(LanNet.ParsedHost("192.168.31.85", 8099), LanNet.parsePrivateLanHost("192.168.31.85"))
+        assertEquals(LanNet.ParsedHost("192.168.31.85", 8888), LanNet.parsePrivateLanHost("192.168.31.85"))
         assertEquals(
             LanNet.ParsedHost("192.168.31.85", 5555),
             LanNet.parsePrivateLanHost("http://192.168.31.85:5555/admin/", 8099)
@@ -265,58 +265,15 @@ class TvProvisionerAndLanTest {
     }
 
     @Test
-    fun parentUpdaterSemVerAndManifestPgyerPreference() {
-        assertTrue(ParentUpdater.isNewer("0.5.15", "0.5.14"))
-        assertTrue(ParentUpdater.isNewer("0.5.14", "0.5.14-beta"))
-        assertFalse(ParentUpdater.isNewer("0.5.14", "0.5.14"))
-        assertFalse(ParentUpdater.isNewer("0.5.13", "0.5.14"))
-
-        val manifestWithPgyer = """
-            {
-              "version": "0.5.15",
-              "versionCode": 62,
-              "notes": "修复若干问题",
-              "assets": {
-                "parent": {
-                  "url": "https://github.com/chadyi/StudyOnTV/releases/download/v0.5.15/StudyOnTV-Parent-v0.5.15.apk",
-                  "pgyerUrl": "https://www.pgyer.com/StudyOnTVParent",
-                  "pgyerKey": "abc123key"
-                }
-              }
-            }
-        """.trimIndent()
-        val parsed = ParentUpdater.parseManifestUpdate(manifestWithPgyer, "0.5.14", 61)
-        assertNotNull(parsed)
-        assertEquals("0.5.15", parsed!!.version)
-        assertEquals("https://www.pgyer.com/StudyOnTVParent", parsed.pageUrl)
-        assertTrue(parsed.isPgyerPage)
-        assertEquals("abc123key", parsed.pgyerKey)
-
-        // 当前已是同版本或更新版本时返回 null
-        assertNull(ParentUpdater.parseManifestUpdate(manifestWithPgyer, "0.5.15", 62))
-        assertNull(ParentUpdater.parseManifestUpdate(manifestWithPgyer, "0.5.16", 63))
-
-        // 无蒲公英链接时回退到 GitHub APK 直链，再回退到 Releases 页
-        assertEquals(
-            "https://github.com/chadyi/StudyOnTV/releases/download/v0.5.15/StudyOnTV-Parent-v0.5.15.apk",
-            ParentUpdater.resolveDownloadUrl("", "https://github.com/chadyi/StudyOnTV/releases/download/v0.5.15/StudyOnTV-Parent-v0.5.15.apk")
-        )
-        assertEquals(
-            ParentUpdater.RELEASES_FALLBACK_URL,
-            ParentUpdater.resolveDownloadUrl("http://insecure.example", "")
-        )
-    }
-
-    @Test
     fun parseManualHostSupportsAnySubnetAndDomainWhileAutoScanStaysPrivateLan() {
         // Tailscale / CGNAT、公网 IP、域名、HTTPS 反向代理、IPv6 均放行
-        assertEquals(LanNet.ParsedHost("100.64.12.34", 8099, "http"), LanNet.parseManualHost("100.64.12.34", localOnly = false))
+        assertEquals(LanNet.ParsedHost("100.64.12.34", 8888, "http"), LanNet.parseManualHost("100.64.12.34", localOnly = false))
         assertEquals(LanNet.ParsedHost("47.92.1.2", 18099, "http"), LanNet.parseManualHost("47.92.1.2:18099", localOnly = false))
-        assertEquals(LanNet.ParsedHost("tv.myhome.example", 8099, "http"), LanNet.parseManualHost("tv.myhome.example", localOnly = false))
+        assertEquals(LanNet.ParsedHost("tv.myhome.example", 8888, "http"), LanNet.parseManualHost("tv.myhome.example", localOnly = false))
         assertEquals(LanNet.ParsedHost("tv.myhome.example", 443, "https"), LanNet.parseManualHost("https://tv.myhome.example/admin/", localOnly = false))
         assertEquals("https://tv.myhome.example/admin/", LanNet.parseManualHost("https://tv.myhome.example", localOnly = false)!!.adminUrl)
         assertEquals(LanNet.ParsedHost("tv.myhome.example", 8443, "https"), LanNet.parseManualHost("https://tv.myhome.example:8443", localOnly = false))
-        assertEquals(LanNet.ParsedHost("[fd7a:115c::1]", 8099, "http"), LanNet.parseManualHost("[fd7a:115c::1]", localOnly = false))
+        assertEquals(LanNet.ParsedHost("[fd7a:115c::1]", 8888, "http"), LanNet.parseManualHost("[fd7a:115c::1]", localOnly = false))
 
         // 回环、云元数据、非法协议、userinfo、八进制伪装依然拒绝
         for (bad in listOf("127.0.0.1", "0.0.0.0:8099", "169.254.169.254:8099", "localhost:8099", "[::1]:8099", "[fe80::1]:8099", "192.168.01.1:8099", "ftp://tv.example.com", "user@tv.example.com")) {

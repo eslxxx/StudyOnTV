@@ -20,7 +20,7 @@ class LanServer(
     internal val context: Context,
     internal val store: LocalStore,
     private val assets: AssetManager,
-    private val port: Int = 8099
+    private val port: Int = 8888
 ) {
     companion object {
         private const val MAX_UNAUTH_BODY = 4_096
@@ -77,7 +77,7 @@ class LanServer(
 
     fun start() {
         if (running) return
-        boundPort = tryBind(port) ?: tryBind(8090) ?: return
+        boundPort = tryBind(port) ?: tryBind(8889) ?: return
         running = true
         PeerDiscovery.start(context, store, portProvider = { boundPort }, ipProvider = { localIp() })
         MdnsDiscovery.start(context, store, portProvider = { boundPort }, ipProvider = { localIp() })

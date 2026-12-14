@@ -5,7 +5,6 @@ import DeviceDailyReportSection from './components/device/DeviceDailyReportSecti
 import DeviceIntegrationSection from './components/device/DeviceIntegrationSection';
 import DeviceOverviewSection from './components/device/DeviceOverviewSection';
 import DeviceSecuritySection from './components/device/DeviceSecuritySection';
-import DeviceUpdateSection from './components/device/DeviceUpdateSection';
 
 export default function DevicePanel({
   sessionId,
@@ -15,7 +14,7 @@ export default function DevicePanel({
 }: {
   sessionId: number;
   onPasswordChanged: () => void;
-  only: 'device' | 'update' | 'security' | 'integration';
+  only: 'device' | 'security' | 'integration';
   onOpenKeepAlive?: () => void;
 }) {
   const device = useQuery({
@@ -42,9 +41,6 @@ export default function DevicePanel({
           <DeviceDailyReportSection sessionId={sessionId} localOnly={!!device.data?.localOnly} />
           <DeviceIntegrationSection sessionId={sessionId} deviceData={device.data} />
         </>
-      )}
-      {only === 'update' && (
-        <DeviceUpdateSection sessionId={sessionId} deviceData={device.data} />
       )}
     </div>
   );

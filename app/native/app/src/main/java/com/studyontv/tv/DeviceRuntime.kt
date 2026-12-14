@@ -47,10 +47,6 @@ object DeviceRuntime {
         val tEngine = SystemClock.elapsedRealtime()
         learning = LearningEngine(store)
         LearningNavigation.start(learning)
-        // 上次在线安装交接后本进程可能被系统直接杀掉：启动时先恢复安装状态，再开放 HTTP 接口，
-        // 避免家长面板在重启窗口里看到 installState 回到 idle。
-        UpdateDownload.attach(app)
-        UpdateDownload.restoreInstallState(app)
         val engineMs = SystemClock.elapsedRealtime() - tEngine
 
         val tServer = SystemClock.elapsedRealtime()
@@ -63,7 +59,7 @@ object DeviceRuntime {
         val totalMs = SystemClock.elapsedRealtime() - t0
         Diag.info("Startup", "runtime=${totalMs}ms store=${storeMs}ms seed=${seedMs}ms engine=${engineMs}ms server=${serverMs}ms")
 
-        // 将不阻塞首屏呈现的自愈、批改恢复、诊断上报与静默检查更新移出冷启动主线程
+        // 将不阻塞首屏呈现的自愈、批改恢复与诊断上报移出冷启动主线程
         Thread({
             val bgStart = SystemClock.elapsedRealtime()
             runCatching {
@@ -86,7 +82,6 @@ object DeviceRuntime {
                 }
             }
             runCatching { Diag.uploadRuntimeLogsIfDue(app) }
-            runCatching { Updater.check(app) { } }
             val bgMs = SystemClock.elapsedRealtime() - bgStart
             Diag.info("Startup", "postInit=${bgMs}ms")
         }, "sotv-post-init").apply {

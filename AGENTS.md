@@ -59,7 +59,7 @@
 1. **Android TV 遥控器 & 老旧系统（API 21+）**：方向键焦点可达、不能吞电源键、无触屏也能完整操作、兼容低版本 WebView 与 SQLite。
 2. **手机 / 平板触屏（Mobile Flavor）**：小屏视口不溢出、悬停操作在触屏可见、支持软件盘弹出不遮挡。
 3. **EU 仅本地隐私版（`-PlocalOnly=true`）**：任何新增外联（更新、在线题库、节假日、云端 AI/TTS）都必须受 `LocalOnlyGuard` 拦截，绝不静默发公网请求。
-4. **局域网纯 HTTP 家长面板（`http://<lan-ip>:8099/admin/`）**：运行在浏览器**非安全上下文（Non-Secure Context）**下，禁止调用 `crypto.randomUUID()`、`navigator.clipboard`（需兜底）等 HTTPS-only API。
+4. **局域网纯 HTTP 家长面板（`http://<lan-ip>:8888/admin/`）**：运行在浏览器**非安全上下文（Non-Secure Context）**下，禁止调用 `crypto.randomUUID()`、`navigator.clipboard`（需兜底）等 HTTPS-only API。
 5. **独立家长端 App（`:parent`）**：严格保持**零敏感权限红线**（清单仅允许 `INTERNET` 和 `ACCESS_NETWORK_STATE`），绝不引入无障碍、悬浮窗、设备管理员或后台常驻服务。
 
 ## Footguns（按需查阅）

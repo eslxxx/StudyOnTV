@@ -257,7 +257,7 @@ object TvProvisioner {
             deviceInfo = probeDeviceInfo(client)
             val targetPkg = resolveTargetPackage(mode, preferredFlavor, deviceInfo)
             if (targetPkg == null) {
-                val msg = "设备未安装「题了个题」，请选「安装并配权限」"
+                val msg = "设备未安装「学了个游戏」，请选「安装并配权限」"
                 emit(listener, "probe", "未找到应用", StepState.FAIL, msg)
                 return ProvisionResult(false, "", deviceInfo, null, 0, 0, msg)
             }
@@ -330,7 +330,7 @@ object TvProvisioner {
                 emit(listener, "launch", "已启动「${discovered.name}」", StepState.OK, "v${discovered.version}")
             } else if (isCommandOutputError(startOut)) {
                 warnCount++
-                emit(listener, "launch", "请在设备上手动打开「题了个题」", StepState.WARN)
+                emit(listener, "launch", "请在设备上手动打开「学了个游戏」", StepState.WARN)
             } else {
                 emit(listener, "launch", "已启动，回首页扫描即可管理", StepState.OK)
             }

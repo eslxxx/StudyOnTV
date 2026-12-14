@@ -78,7 +78,6 @@ const searchEntries:SearchEntry[]=[
  {id:'set-keepalive',page:'settings',section:'keepalive',get where() { return t('app.t023'); },get title() { return t('app.t024'); },get keywords() { return t('app.t025'); }},
  {id:'set-language',page:'settings',section:'display',get where() { return t('app.t026'); },get title() { return t('settings.language.label'); },get keywords() { return t('app.searchLanguageKeywords'); },anchor:'setting-language'},
  {id:'set-display',page:'settings',section:'display',get where() { return t('app.t026'); },get title() { return t('app.t027'); },get keywords() { return t('app.t028'); }},
- {id:'set-update',page:'settings',section:'update',get where() { return t('app.t029'); },get title() { return t('device.t191'); },get keywords() { return t('app.t030'); }},
  {id:'set-security',page:'settings',section:'security',get where() { return t('app.t031'); },get title() { return t('app.t032'); },get keywords() { return t('app.t033'); }},
  {id:'set-daily-report',page:'settings',section:'integration',get where() { return t('app.t034'); },get title() { return t('app.t035'); },get keywords() { return t('app.t036'); }},
  {id:'set-integration',page:'settings',section:'integration',get where() { return t('app.t034'); },get title() { return t('device.t079'); },get keywords() { return t('app.t037'); }},
@@ -109,7 +108,6 @@ const searchHits=(query:string,localOnly=false)=>{
  if(!q)return [];
  const words=q.split(/\s+/).filter(Boolean);
  return searchEntries
-  .filter(entry=>!localOnly||entry.section!=='update')
   .map(entry=>{
    const text=(entry.title+' '+entry.keywords+' '+entry.where).toLowerCase();
    return {entry,score:words.every(w=>text.includes(w))?words.filter(w=>entry.title.toLowerCase().includes(w)).length:0,ok:text.includes(q)||words.every(w=>text.includes(w))};
@@ -169,7 +167,7 @@ function Login({onLogin}:{onLogin:()=>void}){
         <FieldLabel htmlFor="device-host">{t('devices.t003')}</FieldLabel>
         <InputGroup>
          <InputGroupAddon><Monitor/></InputGroupAddon>
-         <InputGroupInput id="device-host" autoComplete="off" autoCapitalize="none" spellCheck={false} inputMode="url" required value={host} onChange={e=>updateHost(e.target.value)} placeholder="192.168.1.20:8099"/>
+         <InputGroupInput id="device-host" autoComplete="off" autoCapitalize="none" spellCheck={false} inputMode="url" required value={host} onChange={e=>updateHost(e.target.value)} placeholder="192.168.1.20:8888"/>
         </InputGroup>
        </Field>
        <Field>
@@ -271,43 +269,16 @@ function Dashboard({sessionId,logout,onSwitchHost}:{sessionId:number,logout:()=>
  useEffect(()=>{if(state.data?.config?.language)syncFromDevice(state.data.config.language);},[state.data?.config?.language,syncFromDevice]);
  const today=state.data?.today;
  const answerRevision=typeof today?.answered==='number'?`${today.dayStart??''}:${today.answered}`:undefined;
- // 安装更新时设备端进程会重启约十秒，/api/state 会短暂失败；读取安装状态，把「安装中短暂离线」和真的连不上设备区分开。
- const updateSnapshot=useQuery({queryKey:['update',sessionId],queryFn:()=>api('/api/update'),enabled:false});
  const device=useQuery({queryKey:['device',sessionId],queryFn:()=>api('/api/device')});
  const reviews=useQuery({queryKey:['reviews',sessionId],queryFn:()=>api('/api/reviews'),refetchInterval:15000});
  const pending=reviews.data?.items?.length||0;
- const installingNow=!!updateSnapshot.data&&(updateSnapshot.data.installState==='downloading'||updateSnapshot.data.installState==='installing')&&Date.now()-updateSnapshot.dataUpdatedAt<120000;
  const offline=!!state.error;
  const [offlineSince,setOfflineSince]=useState(0);
- // 设备重启/安装更新时接口会短暂失败，先给约 15 秒宽限并显示「重连中」，避免误报「不在同一局域网」
+ // 设备重启时接口会短暂失败，先给约 15 秒宽限并显示「重连中」，避免误报「不在同一局域网」
  useEffect(()=>{if(state.isSuccess){setOfflineSince(0);return;}if(state.isError)setOfflineSince(prev=>prev||Date.now());},[state.isSuccess,state.isError]);
- const reconnecting=offline&&(installingNow||offlineSince===0||Date.now()-offlineSince<15000);
+ const reconnecting=offline&&(offlineSince===0||Date.now()-offlineSince<15000);
  const connected=!offline;
  const localOnly=!!device.data?.localOnly;
- const updateChecked=useRef(false);
- // 打开家长后台时自动检查一次版本；开启后台自动下载时等安装包下载就绪后再弹提示
- useEffect(()=>{
-  if(!device.data||device.data.localOnly||updateChecked.current)return;
-  updateChecked.current=true;
-  let stop=false;let tries=0;let idleMisses=0;
-  api('/api/update/check','POST',{}).catch(()=>{});
-  const timer=setInterval(async()=>{
-   tries++;
-   try{
-    const u=await api('/api/update');
-    if(stop)return;
-    client.setQueryData(['update',sessionId],u);
-    if(!u.checking){
-     if(!u.hasUpdate||!u.latest){clearInterval(timer);return;}
-     if(u.apkReady){clearInterval(timer);toast.message(t('app.t133', { p1: u.latest }),{action:{label:t('common.t022'),onClick:()=>go('settings','update')}});return;}
-     if(!u.autoDownload){clearInterval(timer);toast.message(t('app.t134', { p1: u.latest }),{action:{label:t('app.t135'),onClick:()=>go('settings','update')}});return;}
-     if(u.installState!=='downloading'&&++idleMisses>=2){clearInterval(timer);return;}
-    }
-   }catch{}
-   if(tries>=90)clearInterval(timer);
-  },2500);
-  return()=>{stop=true;clearInterval(timer);};
- },[device.data?.localOnly,!!device.data]);
  const current=pages.find(p=>p.id===page)!;
  const activeSectionTitle=page==='settings'&&section?sections.find(s=>s.id===section)?.title:undefined;
  return <SidebarProvider>
@@ -327,11 +298,11 @@ function Dashboard({sessionId,logout,onSwitchHost}:{sessionId:number,logout:()=>
    </Header>
    <main className="page-content px-4 pt-3 md:px-6 md:pt-5 w-full max-w-5xl mx-auto">
     {offline&&(reconnecting
-      ?<Alert className="mb-4"><LoaderCircle className="animate-spin"/><AlertDescription>{installingNow?t('app.t141'):t('app.t142')}</AlertDescription></Alert>
+      ?<Alert className="mb-4"><LoaderCircle className="animate-spin"/><AlertDescription>{t('app.t142')}</AlertDescription></Alert>
       :<Alert variant="destructive" className="mb-4"><AlertCircle/><AlertDescription>{t('app.t143')}</AlertDescription></Alert>)}
     {(CHILD_SCOPED_PAGES.has(page)||(page==='settings'&&section==='speech'))&&<ChildSwitcherBar childrenList={state.data?.children} activeChild={state.data?.activeChild} sessionId={sessionId} onSwitchingChange={setSwitchingChild}/>}
     <ErrorBoundary resetKey={`${page}-${section??''}`}>
-     {page==='remote'&&<RemotePage state={state.data} sessionId={sessionId} device={device.data} update={updateSnapshot.data} localOnly={localOnly}/>}
+     {page==='remote'&&<RemotePage state={state.data} sessionId={sessionId} device={device.data} localOnly={localOnly}/>}
      <Suspense fallback={<div className="flex items-center justify-center gap-2 py-16 text-sm text-muted-foreground"><LoaderCircle className="size-4 animate-spin"/>{t('app.t144')}</div>}>
       {page==='rules'&&<RulesPage key={`${sessionId}-${state.data?.activeChild??''}`} state={state.data} sessionId={sessionId} switchingChild={switchingChild}/>}
       {page==='bank'&&<QuestionBank key={sessionId} sessionId={sessionId} activeChild={state.data?.activeChild} answerRevision={answerRevision}/>}

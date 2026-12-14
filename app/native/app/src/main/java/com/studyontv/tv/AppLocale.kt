@@ -8,7 +8,8 @@ import java.util.Locale
 /**
  * 统一多语言运行时（零三方依赖，兼容 API 21+）：
  * - 默认 `"system"` 跟随设备系统语言；
- * - 设置页可手动切换为 12 种支持语言之一，实时作用于原生页面、WebView 学习页与局域网家长面板；
+ * - 设置页可手动切换为支持的语言之一，实时作用于原生页面、WebView 学习页与局域网家长面板；
+ * - 维吾尔语（ug）只用于家长管理面板，孩子端原生/学习页回落到简体中文（前端暂不提供维语）；
  * - 回退链：精确匹配 → 主语言匹配 → 英文 (`en`)。
  */
 object AppLocale {
@@ -16,8 +17,11 @@ object AppLocale {
 
     val SUPPORTED = listOf(
         "zh-CN", "zh-TW", "en", "vi", "ja", "ko",
-        "es", "fr", "de", "ru", "th", "id"
+        "es", "fr", "de", "ru", "th", "id", "ug"
     )
+
+    /** 仅家长管理面板支持的界面语言；设备端原生页面与学习页按简体中文呈现 */
+    val PARENT_ONLY = setOf("ug")
 
     val VALID_SETTINGS = listOf(SYSTEM) + SUPPORTED
 
@@ -44,10 +48,10 @@ object AppLocale {
         return SUPPORTED.firstOrNull { it.equals(lang, ignoreCase = true) }
     }
 
-    /** 读取系统当前语言并解析为 12 种支持语言之一（未知语言回退 `en`）。 */
+    /** 读取系统当前语言并解析为受支持的语言之一（未知语言回退 `en`）。 */
     fun resolveLocaleCode(setting: String?, systemLocale: Locale = systemLocale()): String {
         val clean = normalizeSetting(setting)
-        if (clean != SYSTEM) return clean
+        if (clean != SYSTEM) return if (clean in PARENT_ONLY) "zh-CN" else clean
         val tag = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             systemLocale.toLanguageTag()
         } else {
@@ -73,6 +77,7 @@ object AppLocale {
         "zh-CN" -> Locale.SIMPLIFIED_CHINESE
         "zh-TW" -> Locale.TRADITIONAL_CHINESE
         "id" -> Locale("in", "ID")
+        "ug" -> Locale.SIMPLIFIED_CHINESE
         else -> Locale(code)
     }
 

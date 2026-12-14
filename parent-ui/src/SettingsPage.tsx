@@ -2,7 +2,6 @@ import { t } from '@/i18n';
 import {
   Bot,
   ChevronRight,
-  CloudDownload,
   FileText,
   KeyRound,
   Palette,
@@ -27,7 +26,6 @@ export type SectionId =
   | 'children'
   | 'keepalive'
   | 'display'
-  | 'update'
   | 'security'
   | 'integration'
   | 'logs'
@@ -46,7 +44,6 @@ export const sections: {
   { id: 'display', get title() { return t('settings.t002'); }, icon: Palette, group: 'daily' },
   { id: 'keepalive', get title() { return t('device.t140'); }, icon: ShieldCheck, group: 'system' },
   { id: 'security', get title() { return t('app.t032'); }, icon: KeyRound, group: 'system' },
-  { id: 'update', get title() { return t('device.t178'); }, icon: CloudDownload, group: 'system' },
   { id: 'ai', get title() { return t('ai.t016'); }, icon: Bot, group: 'advanced' },
   { id: 'integration', get title() { return t('settings.t003'); }, icon: RadioTower, group: 'advanced' },
   { id: 'logs', get title() { return t('common.t025'); }, icon: FileText, group: 'advanced' },
@@ -98,13 +95,11 @@ export function SettingsPage({
   logout: () => void;
   localOnly: boolean;
 }) {
-  const visibleSections = localOnly ? sections.filter((s) => s.id !== 'update') : sections;
-  const resolvedSection: SectionId =
-    section && !(localOnly && section === 'update') ? section : 'device';
+  const visibleSections = sections;
+  const resolvedSection: SectionId = section ?? 'device';
 
   const previewText = (id: SectionId): string => {
     if (id === 'device') return device?.name || '';
-    if (id === 'update') return device?.version ? `v${device.version}` : '';
     return '';
   };
 

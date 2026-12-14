@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV</string>
+    <string name="app_name">学了个游戏</string>
     <string name="navigation_unavailable">Derzeit nicht verfügbar</string>
-    <string name="accessibility_label">StudyOnTV Bildschirmzeit-Schutz</string>
-    <string name="notification_listener_label">StudyOnTV · Hintergrund-Wiederherstellung (liest keine Benachrichtigungen)</string>
+    <string name="accessibility_label">学了个游戏 Bildschirmzeit-Schutz</string>
+    <string name="notification_listener_label">学了个游戏 · Hintergrund-Wiederherstellung (liest keine Benachrichtigungen)</string>
     <string name="accessibility_desc">Verwaltet die Bildschirmzeit auf Fernsehern, Smartphones und Tablets, zeigt Lernaufgaben an, wenn die Zeit abgelaufen ist, und filtert Home-/Letzte-Apps-Tasten auf gesperrten Lernbildschirmen. Überwacht nur App-Wechsel und Tastenereignisse; liest niemals Bildschirminhalte.</string>
 
     <!-- Common -->
@@ -106,7 +106,7 @@
     <string name="update_status_default">Beim Update bleiben alle Ihre Fragen und Einstellungen erhalten.</string>
     <string name="update_status_no_browser">Kein Browser auf diesem Gerät verfügbar. Öffnen Sie %1$s auf einem Smartphone oder Computer.</string>
     <string name="update_status_install_err">%1$s. Tippen Sie auf „Jetzt aktualisieren“ zum Wiederholen oder nutzen Sie „Manueller Download“.</string>
-    <string name="update_status_need_perm">Dieses System blockiert Selbst-Updates standardmäßig. Erlauben Sie StudyOnTV zuerst die App-Installation.</string>
+    <string name="update_status_need_perm">Dieses System blockiert Selbst-Updates standardmäßig. Erlauben Sie 学了个游戏 zuerst die App-Installation.</string>
     <string name="update_status_waiting_system">Warte auf Abschluss der Systeminstallation…</string>
 
     <!-- EducationalVideoActivity -->
@@ -126,7 +126,7 @@
     <!-- GateNotifications / UninstallGuard / DeviceBridge -->
     <string name="notif_channel_guard">Bildschirmzeit-Schutz</string>
     <string name="notif_channel_alert">Lernhinweise</string>
-    <string name="notif_fg_title">StudyOnTV · Bildschirmzeit-Schutz aktiv</string>
+    <string name="notif_fg_title">学了个游戏 · Bildschirmzeit-Schutz aktiv</string>
     <string name="notif_fg_text">Tippen, um Lernaufgaben zu öffnen</string>
     <string name="notif_cap_title">Bildschirmzeit-Schutz ist noch nicht aktiv</string>
     <string name="notif_cap_text">Einblendungsberechtigung fehlt; Zeiterfassung und Sperren funktionieren nicht. Zum Aktivieren tippen.</string>
@@ -136,8 +136,8 @@
     <string name="notif_a11y_lost_text">Das Bildschirmzeit-Limit könnte umgangen werden. Tippen, um Bedienungshilfen wieder zu aktivieren.</string>
     <string name="notif_fallback_title">Zeit zum Lernen</string>
     <string name="notif_fallback_text">Lernbildschirm konnte nicht eingeblendet werden (%1$s). Hier tippen zum Starten.</string>
-    <string name="uninstall_disable_warning">Durch das Deaktivieren kann StudyOnTV deinstalliert werden und die Bildschirmzeit-Verwaltung wird beendet. Bitte bestätigen Sie, dass Sie ein Elternteil sind.</string>
-    <string name="uninstall_add_explanation">Wenn aktiviert, können Kinder StudyOnTV nicht direkt deinstallieren. Eltern müssen dies zuerst hier deaktivieren.</string>
+    <string name="uninstall_disable_warning">Durch das Deaktivieren kann 学了个游戏 deinstalliert werden und die Bildschirmzeit-Verwaltung wird beendet. Bitte bestätigen Sie, dass Sie ein Elternteil sind.</string>
+    <string name="uninstall_add_explanation">Wenn aktiviert, können Kinder 学了个游戏 nicht direkt deinstallieren. Eltern müssen dies zuerst hier deaktivieren.</string>
     <string name="bridge_prompt_quiz_unlock">Elternpasswort eingeben, um vorübergehend für %1$d Minuten freizuschalten</string>
     <string name="bridge_prompt_settings_unlock">Admin-Passwort eingeben, um Systemeinstellungen vorübergehend für 2 Minuten zuzulassen</string>
 </resources>

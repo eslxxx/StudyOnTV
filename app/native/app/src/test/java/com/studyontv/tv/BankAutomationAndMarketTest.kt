@@ -2,7 +2,6 @@ package com.studyontv.tv
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.net.InetAddress
@@ -20,20 +19,6 @@ class BankAutomationAndMarketTest {
         assertTrue(BankMarket.areAllPrivate(arrayOf(loopback, lan)))
         assertFalse(BankMarket.areAllPrivate(arrayOf(loopback, pub)))
         assertFalse(BankMarket.areAllPrivate(arrayOf(pub)))
-    }
-
-    @Test
-    fun updaterEffectiveCachedInfoSuppressesStaleCacheInLocalOnlyMode() {
-        val stale = Updater.Info(
-            latest = "9.9.9",
-            current = "0.5.3",
-            force = false,
-            notes = "notes",
-            url = "https://www.pgyer.com/app/installUpdate/abc",
-            source = "蒲公英"
-        )
-        assertNull(Updater.effectiveCachedInfo(stale, localOnly = true))
-        assertEquals(stale, Updater.effectiveCachedInfo(stale, localOnly = false))
     }
 
     @Test
@@ -68,34 +53,6 @@ class BankAutomationAndMarketTest {
         assertEquals(120 * 60_000L, BankAutomation.computeAutoAiBackoffMs(4))
         assertEquals(240 * 60_000L, BankAutomation.computeAutoAiBackoffMs(5))
         assertEquals(240 * 60_000L, BankAutomation.computeAutoAiBackoffMs(10))
-    }
-
-    @Test
-    fun updateInstallReceiverClassifiesUserCancellationInsteadOfIncompatible() {
-        val canceled = UpdateInstallReceiver.formatInstallFailure(
-            android.content.pm.PackageInstaller.STATUS_FAILURE_INCOMPATIBLE,
-            "INSTALL_FAILED_USER_RESTRICTED: Failed INSTALL_CANCELED_BY_USER"
-        )
-        assertTrue("Expected cancel prompt, got: $canceled", canceled.contains("取消") || canceled.contains("权限"))
-        assertFalse("Must not falsely claim incompatible: $canceled", canceled.contains("不兼容"))
-
-        val rejected = UpdateInstallReceiver.formatInstallFailure(
-            android.content.pm.PackageInstaller.STATUS_FAILURE_ABORTED,
-            "INSTALL_FAILED_ABORTED: User rejected permissions"
-        )
-        assertTrue(rejected.contains("取消") || rejected.contains("权限"))
-
-        val permDenied = UpdateInstallReceiver.formatInstallFailure(
-            1,
-            "INSTALL_FAILED_INTERNAL_ERROR: Permission Denied"
-        )
-        assertTrue(permDenied.contains("未知来源") || permDenied.contains("权限"))
-
-        val realIncompat = UpdateInstallReceiver.formatInstallFailure(
-            android.content.pm.PackageInstaller.STATUS_FAILURE_INCOMPATIBLE,
-            "INSTALL_FAILED_NO_MATCHING_ABIS"
-        )
-        assertTrue(realIncompat.contains("不兼容"))
     }
 
     @Test

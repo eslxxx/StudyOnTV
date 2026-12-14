@@ -13,6 +13,7 @@ export const SUPPORTED_LOCALES = [
   'ru',
   'th',
   'id',
+  'ug',
 ] as const;
 
 export type LocaleCode = (typeof SUPPORTED_LOCALES)[number];
@@ -36,6 +37,7 @@ export const LANGUAGE_OPTIONS: LanguageOption[] = [
   { code: 'ru', nativeLabel: 'Русский' },
   { code: 'th', nativeLabel: 'ไทย' },
   { code: 'id', nativeLabel: 'Bahasa Indonesia' },
+  { code: 'ug', nativeLabel: 'ئۇيغۇرچە' },
 ];
 
 export function matchSupportedLocale(tag?: string | null): LocaleCode | null {
@@ -52,6 +54,7 @@ export function matchSupportedLocale(tag?: string | null): LocaleCode | null {
       : 'zh-CN';
   }
   if (base === 'in' || base === 'id') return 'id';
+  if (base === 'ug') return 'ug';
   return SUPPORTED_LOCALES.find((item) => item === base) ?? null;
 }
 

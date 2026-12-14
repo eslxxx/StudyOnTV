@@ -38,7 +38,7 @@ const PROMPT_TEMPLATES:{label:string;subject:string;topic:string;extra:string}[]
 function resolveAgentBaseUrl():string{
  const raw=getHost();
  if(/^https?:\/\//i.test(raw))return raw;
- const target=raw||(typeof location!=='undefined'?location.host:'127.0.0.1:8099');
+ const target=raw||(typeof location!=='undefined'?location.host:'127.0.0.1:8888');
  const proto=typeof location!=='undefined'&&(!raw||raw===location.host)&&location.protocol==='https:'?'https:':'http:';
  return `${proto}//${target}`;
 }

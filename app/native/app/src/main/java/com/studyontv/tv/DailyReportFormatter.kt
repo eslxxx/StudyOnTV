@@ -140,7 +140,7 @@ internal object DailyReportFormatter {
             "feishu" -> JSONObject().put("msg_type", "text").put("content", JSONObject().put("text", plain))
             "dingtalk" -> JSONObject().put("msgtype", "markdown")
                 .put("markdown", JSONObject().put("title", report.title).put("text", md))
-            "bark" -> JSONObject().put("title", report.title).put("body", plain).put("group", "题了个题")
+            "bark" -> JSONObject().put("title", report.title).put("body", plain).put("group", "学了个游戏")
             "serverchan" -> JSONObject().put("title", report.title).put("desp", md)
             else -> {
                 val arr = JSONArray()

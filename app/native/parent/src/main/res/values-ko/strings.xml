@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV 보호자</string>
-    <string name="brand_short">StudyOnTV</string>
+    <string name="app_name">学了个游戏·家长端</string>
+    <string name="brand_short">学了个游戏</string>
 
     <!-- Common -->
     <string name="common_cancel">취소</string>
@@ -37,12 +37,12 @@
     <string name="home_manual_err_any">올바른 IP 주소 또는 도메인을 입력해 주세요</string>
     <string name="home_connecting">%1$s에 연결 중…</string>
     <string name="home_connected">\"%1$s\"에 연결되었습니다</string>
-    <string name="home_connect_failed">%1$s에 연결할 수 없습니다. 기기에서 StudyOnTV가 실행 중인지 확인해 주세요.</string>
+    <string name="home_connect_failed">%1$s에 연결할 수 없습니다. 기기에서 学了个游戏가 실행 중인지 확인해 주세요.</string>
 
     <!-- DeviceConsoleViews -->
     <string name="console_copy_url">주소 복사</string>
     <string name="console_offline_title">\"%1$s\"에 연결할 수 없습니다</string>
-    <string name="console_offline_desc">기기에서 StudyOnTV가 실행 중이고 네트워크에 연결되어 있는지 확인해 주세요</string>
+    <string name="console_offline_desc">기기에서 学了个游戏가 실행 중이고 네트워크에 연결되어 있는지 확인해 주세요</string>
     <string name="console_fix_perms">권한 복구</string>
 
     <!-- AdbWizardViews -->

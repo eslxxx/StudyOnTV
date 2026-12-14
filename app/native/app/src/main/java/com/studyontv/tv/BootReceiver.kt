@@ -19,7 +19,6 @@ class BootReceiver : BroadcastReceiver() {
                 if (um != null && !um.isUserUnlocked) return
             }
             UninstallGuard.restoreOwnerPolicy(context)
-            Prefs.setUpdateInProgress(context, false)
             if (action != Intent.ACTION_MY_PACKAGE_REPLACED) Watchdog.bootBroadcast(context)
             // 部分电视 STR 唤醒仅发 QUICKBOOT_POWERON 而 boot_count 不变：推进待机代次，确保 TV「到本次关机」可靠恢复
             if (action in setOf("android.intent.action.QUICKBOOT_POWERON", "com.htc.intent.action.QUICKBOOT_POWERON")) {

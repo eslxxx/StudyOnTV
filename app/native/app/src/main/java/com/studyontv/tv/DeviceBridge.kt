@@ -38,7 +38,7 @@ open class DeviceBridge(protected val activity: Activity, private val connection
         if (!connectionAllowed) return false
         return try {
             val manager = activity.getSystemService(Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager ?: return false
-            manager.setPrimaryClip(android.content.ClipData.newPlainText("题了个题", value))
+            manager.setPrimaryClip(android.content.ClipData.newPlainText("学了个游戏", value))
             true
         } catch (e: Exception) {
             Diag.warn("UI", "copyText failed: ${e.message}")
@@ -213,36 +213,6 @@ open class DeviceBridge(protected val activity: Activity, private val connection
         activity.runOnUiThread {
             activity.startActivity(Intent(activity, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
             if (activity is ParentActivity) activity.finish()
-        }
-    }
-
-    @JavascriptInterface
-    fun updateInfo(): String {
-        val info = Updater.newerThanCurrent(activity, Updater.cachedInfo(activity)) ?: return ""
-        val autoDownload = Updater.resolveAutoDownloadSetting(Prefs.autoDownloadUpdate(activity), LocalOnlyGuard.enabled)
-        val ready = Updater.isApkReady(activity, info)
-        if (!Updater.shouldPromptOnDevice(autoDownload, ready, info.force)) return ""
-        return Updater.toJson(info)
-            .put("current", Updater.currentVersion(activity))
-            .put("apkReady", ready)
-            .toString()
-    }
-
-    @JavascriptInterface
-    fun installUpdate(url: String, latest: String, notes: String) {
-        val cached = Updater.newerThanCurrent(activity, Updater.cachedInfo(activity))
-        val matched = cached != null && (cached.url == url || cached.latest == latest)
-        val payload = if (matched) Updater.toJson(cached!!) else JSONObject()
-            .put("latest", latest).put("notes", notes).put("url", url)
-        payload.put("current", BuildConfig.VERSION_NAME)
-        val ready = matched && Updater.isApkReady(activity, cached)
-        activity.runOnUiThread {
-            val intent = Intent(activity, UpdateActivity::class.java).putExtra("payload", payload.toString())
-            if (ready) {
-                intent.putExtra("apkPath", ApkInstaller.apkFile(activity).absolutePath)
-                intent.putExtra("auto", true)
-            }
-            activity.startActivity(intent)
         }
     }
 

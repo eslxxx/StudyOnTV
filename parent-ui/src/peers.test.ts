@@ -12,10 +12,10 @@ import {
 assert.equal(normalizePeerHost('  http://192.168.1.20:8099/admin  '), '192.168.1.20:8099');
 assert.equal(normalizePeerHost('https://192.168.1.21:8099/'), 'https://192.168.1.21:8099');
 assert.equal(normalizePeerHost('https://tv.myhome.example/admin/'), 'https://tv.myhome.example');
-assert.equal(normalizePeerHost('192.168.1.22'), '192.168.1.22:8099');
-assert.equal(normalizePeerHost('100.64.12.34'), '100.64.12.34:8099');
-assert.equal(normalizePeerHost('tv.myhome.example'), 'tv.myhome.example:8099');
-assert.equal(normalizePeerHost('[fd7a::1]'), '[fd7a::1]:8099');
+assert.equal(normalizePeerHost('192.168.1.22'), '192.168.1.22:8888');
+assert.equal(normalizePeerHost('100.64.12.34'), '100.64.12.34:8888');
+assert.equal(normalizePeerHost('tv.myhome.example'), 'tv.myhome.example:8888');
+assert.equal(normalizePeerHost('[fd7a::1]'), '[fd7a::1]:8888');
 assert.equal(normalizePeerHost(''), '');
 
 assert.equal(peerAdminUrl('192.168.1.20:8099'), 'http://192.168.1.20:8099/admin/');

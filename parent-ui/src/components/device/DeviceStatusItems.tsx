@@ -219,7 +219,7 @@ export default function DeviceStatusItems({ sessionId, deviceData, onOpenKeepAli
           <a
             target="_blank"
             rel="noreferrer"
-            href={`http://${deviceData?.ip || location.hostname}:${deviceData?.port || 8099}/practice`}
+            href={`http://${deviceData?.ip || location.hostname}:${deviceData?.port || 8888}/practice`}
           >
             {t('device.t160')}
           </a>

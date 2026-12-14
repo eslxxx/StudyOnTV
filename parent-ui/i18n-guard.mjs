@@ -33,6 +33,8 @@ const HAN_RE = /[\u4e00-\u9fff]/;
 const ALLOW_EMPTY_KEYS = new Set([
   'records.t015', 'records.t078', 'timepoints.t011', 'timepoints.t012', 'grading.t028', 'device.t071',
 ]);
+// 品牌名在所有语言统一显示中文，不做翻译
+const BRAND_KEYS = new Set(['brand.name']);
 
 function extractBraces(str) {
   return [...String(str).matchAll(/\{([A-Za-z0-9_]+)\}/g)].map((m) => m[1]).sort();
@@ -85,7 +87,7 @@ function checkJsonSurface(label, dir, failures) {
       if (expectedPh !== actualPh) {
         failures.push(`[i18n:${label}] ${lc}.json:${k} 占位符不一致（期望 [${expectedPh}]，实际 [${actualPh}]）`);
       }
-      if (NON_HAN_LOCALES.has(lc) && HAN_RE.test(val) && val === base[k]) {
+      if (NON_HAN_LOCALES.has(lc) && HAN_RE.test(val) && val === base[k] && !BRAND_KEYS.has(k)) {
         hanLeaks++;
       }
     }

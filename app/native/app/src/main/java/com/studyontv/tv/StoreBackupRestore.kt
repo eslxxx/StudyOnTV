@@ -82,7 +82,7 @@ internal fun sanitizeBackupQuestionMedia(item: JSONObject, mediaDir: File): Pair
 }
 
 internal fun LocalStore.applyScopedSyncImpl(payload: JSONObject, scopes: Set<String>, mode: String): JSONObject {
-    require(payload.optString("format") == "studyontv-backup") { "不是有效的题了个题同步数据包" }
+    require(payload.optString("format") == "studyontv-backup") { "不是有效的学了个游戏同步数据包" }
     require(mode in listOf("replace", "merge")) { "同步模式仅支持 replace 或 merge" }
     val validScopes = LocalStore.normalizeSyncScopes(scopes)
     require(validScopes.isNotEmpty()) { "请至少选择一项需要同步的内容" }
@@ -198,7 +198,7 @@ internal fun LocalStore.applyScopedSyncImpl(payload: JSONObject, scopes: Set<Str
 
 internal fun LocalStore.restoreBackupImpl(backup: JSONObject, mode: String, scopes: Set<String>?): JSONObject {
     if (scopes != null) return applyScopedSync(backup, scopes, mode)
-    require(backup.optString("format") == "studyontv-backup") { "不是有效的题了个题备份文件" }
+    require(backup.optString("format") == "studyontv-backup") { "不是有效的学了个游戏备份文件" }
     require(mode in listOf("replace", "merge")) { "恢复模式仅支持 replace 或 merge" }
     val replace = mode == "replace"
     val db = writableDatabase

@@ -13,7 +13,7 @@ class WatchAccessibilityUninstallTest {
         assertTrue(
             WatchAccessibilityService.isSelfUninstallPrompt(
                 className = "android.app.AlertDialog",
-                texts = listOf("题了个题", "要卸载此应用吗？")
+                texts = listOf("学了个游戏", "要卸载此应用吗？")
             )
         )
         assertTrue(
@@ -42,7 +42,7 @@ class WatchAccessibilityUninstallTest {
         assertFalse(
             WatchAccessibilityService.isSelfUninstallPrompt(
                 className = "android.app.AlertDialog",
-                texts = listOf("题了个题", "安装完成")
+                texts = listOf("学了个游戏", "安装完成")
             )
         )
     }

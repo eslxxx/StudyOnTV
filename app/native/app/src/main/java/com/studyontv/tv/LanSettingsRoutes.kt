@@ -50,18 +50,4 @@ internal fun LanServer.registerSettingsRoutes() {
     router.post("/api/daily-report/test") { ctx ->
         json(ctx, 200, DailyReportWebhook.sendTest(context, store, JSONObject(ctx.body.ifEmpty { "{}" })))
     }
-    router.get("/api/update") { ctx -> json(ctx, 200, Updater.status(context)) }
-    router.put("/api/update") { ctx -> json(ctx, 200, Updater.saveSettings(context, JSONObject(ctx.body))) }
-    router.post("/api/update/check") { ctx ->
-        Updater.startCheck(context)
-        json(ctx, 200, Updater.status(context))
-    }
-    router.post("/api/update/install") { ctx ->
-        val (code, payload) = Updater.startRemoteInstall(context)
-        json(ctx, code, payload)
-    }
-    router.post("/api/update/cancel") { ctx ->
-        val (code, payload) = Updater.cancelPendingInstall(context)
-        json(ctx, code, payload)
-    }
 }

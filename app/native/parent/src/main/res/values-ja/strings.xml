@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV 保護者用</string>
-    <string name="brand_short">StudyOnTV</string>
+    <string name="app_name">学了个游戏·家长端</string>
+    <string name="brand_short">学了个游戏</string>
 
     <!-- Common -->
     <string name="common_cancel">キャンセル</string>
@@ -37,12 +37,12 @@
     <string name="home_manual_err_any">有効な IP アドレスまたはドメインを入力してください</string>
     <string name="home_connecting">%1$s に接続中…</string>
     <string name="home_connected">「%1$s」に接続しました</string>
-    <string name="home_connect_failed">%1$s に接続できません。端末側で StudyOnTV が起動しているか確認してください。</string>
+    <string name="home_connect_failed">%1$s に接続できません。端末側で 学了个游戏 が起動しているか確認してください。</string>
 
     <!-- DeviceConsoleViews -->
     <string name="console_copy_url">URL をコピー</string>
     <string name="console_offline_title">「%1$s」に接続できません</string>
-    <string name="console_offline_desc">端末で StudyOnTV が起動しており、ネットワークに接続されているか確認してください</string>
+    <string name="console_offline_desc">端末で 学了个游戏 が起動しており、ネットワークに接続されているか確認してください</string>
     <string name="console_fix_perms">権限を修復</string>
 
     <!-- AdbWizardViews -->

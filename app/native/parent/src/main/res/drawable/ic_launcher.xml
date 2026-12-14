@@ -4,19 +4,38 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- 家长端盾牌徽章：与全站一致的主蓝底 + 护盾符号，和孩子端一眼区分 -->
+    <!-- 家长端：同款绿色底 + 书本手柄，右上角橙色家长徽标 -->
     <path
-        android:fillColor="#2563EB"
+        android:fillColor="#22C55E"
         android:pathData="M28,6 H80 A22,22 0 0 1 102,28 V80 A22,22 0 0 1 80,102 H28 A22,22 0 0 1 6,80 V28 A22,22 0 0 1 28,6 Z" />
     <path
-        android:fillColor="#3B82F6"
+        android:fillColor="#16A34A"
         android:pathData="M28,6 H54 V102 H28 A22,22 0 0 1 6,80 V28 A22,22 0 0 1 28,6 Z" />
-    <!-- 盾牌外框 -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M54,24 L78,34 V53 C78,68 68,80 54,85 C40,80 30,68 30,53 V34 L54,24 Z" />
-    <!-- 盾牌内勾选 -->
+        android:pathData="M52,36 C44,30 33,29 25,32 V72 C33,69 44,70 52,76 Z" />
     <path
-        android:fillColor="#2563EB"
-        android:pathData="M48,64 L39,55 L43,51 L48,56 L64,40 L68,44 L48,64 Z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,36 C60,30 71,29 79,32 V72 C71,69 60,70 52,76 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#22C55E"
+        android:strokeWidth="3.5"
+        android:pathData="M66,62 H84 A11,11 0 0 1 95,73 V73 A11,11 0 0 1 84,84 H66 A11,11 0 0 1 55,73 V73 A11,11 0 0 1 66,62 Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M63,71 H68 V66 H71 V71 H76 V74 H71 V79 H68 V74 H63 Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M84,69 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M90,75 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+    <!-- 家长徽标 -->
+    <path
+        android:fillColor="#F97316"
+        android:pathData="M82,26 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M82,18.5 L86,20.5 V24 C86,27 84.3,29 82,30 C79.7,29 78,27 78,24 V20.5 Z" />
 </vector>

@@ -80,7 +80,7 @@ export default function DeviceIntegrationSection({
     else toast.error(t('common.t013'));
   };
 
-  const integrationBase = `http://${deviceData?.ip || t('device.t076')}:${deviceData?.port || 8099}`;
+  const integrationBase = `http://${deviceData?.ip || t('device.t076')}:${deviceData?.port || 8888}`;
   const displayToken = issued || t('device.t077');
   const stateCurl = `curl "${integrationBase}/api/state" -H "Authorization: Bearer ${displayToken}"`;
   const unlockCurl = `curl -X POST "${integrationBase}/api/remote" -H "Authorization: Bearer ${displayToken}" -H "Content-Type: application/json" -d '{"action":"unlock","minutes":30}'`;

@@ -30,8 +30,8 @@ class PeerSyncTest {
         val parsed = PeerDiscovery.parsePrivateLanHost("192.168.1.20")
         assertNotNull(parsed)
         assertEquals("192.168.1.20", parsed!!.ip)
-        assertEquals(8099, parsed.port)
-        assertEquals("192.168.1.20:8099", parsed.host)
+        assertEquals(8888, parsed.port)
+        assertEquals("192.168.1.20:8888", parsed.host)
 
         val rejected = listOf(
             "",
@@ -264,15 +264,15 @@ class PeerSyncTest {
 
     @Test
     fun parseManualPeerHostAllowsAnySubnetAndDomainExceptLocalOnlyAndLoopback() {
-        assertEquals(PeerDiscovery.ParsedLanHost("100.64.12.34", 8099, "http"), PeerDiscovery.parseManualPeerHost("100.64.12.34", localOnly = false))
+        assertEquals(PeerDiscovery.ParsedLanHost("100.64.12.34", 8888, "http"), PeerDiscovery.parseManualPeerHost("100.64.12.34", localOnly = false))
         assertEquals(PeerDiscovery.ParsedLanHost("47.92.1.2", 8099, "http"), PeerDiscovery.parseManualPeerHost("47.92.1.2:8099", localOnly = false))
-        assertEquals(PeerDiscovery.ParsedLanHost("tv.myhome.example", 8099, "http"), PeerDiscovery.parseManualPeerHost("tv.myhome.example", localOnly = false))
+        assertEquals(PeerDiscovery.ParsedLanHost("tv.myhome.example", 8888, "http"), PeerDiscovery.parseManualPeerHost("tv.myhome.example", localOnly = false))
         val httpsHost = PeerDiscovery.parseManualPeerHost("https://tv.myhome.example/admin/", localOnly = false)
         assertNotNull(httpsHost)
         assertEquals(443, httpsHost!!.port)
         assertEquals("https://tv.myhome.example", httpsHost.host)
         assertEquals("https://tv.myhome.example", httpsHost.baseUrl)
-        assertEquals(PeerDiscovery.ParsedLanHost("[fd7a::1]", 8099, "http"), PeerDiscovery.parseManualPeerHost("[fd7a::1]", localOnly = false))
+        assertEquals(PeerDiscovery.ParsedLanHost("[fd7a::1]", 8888, "http"), PeerDiscovery.parseManualPeerHost("[fd7a::1]", localOnly = false))
 
         for (bad in listOf("127.0.0.1:8099", "0.0.0.0:8099", "169.254.169.254:8099", "localhost:8099", "[::1]:8099", "ftp://tv.example.com", "user@tv.example.com")) {
             assertNull("Should reject $bad", PeerDiscovery.parseManualPeerHost(bad, localOnly = false))

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV</string>
+    <string name="app_name">学了个游戏</string>
     <string name="navigation_unavailable">Sedang tidak tersedia</string>
-    <string name="accessibility_label">Penjaga Waktu Layar StudyOnTV</string>
-    <string name="notification_listener_label">StudyOnTV · Pemulihan Latar Belakang (Tidak membaca notifikasi)</string>
+    <string name="accessibility_label">Penjaga Waktu Layar 学了个游戏</string>
+    <string name="notification_listener_label">学了个游戏 · Pemulihan Latar Belakang (Tidak membaca notifikasi)</string>
     <string name="accessibility_desc">Mengelola waktu layar di TV, ponsel, dan tablet, menampilkan tugas belajar saat waktu habis, serta memfilter tombol Beranda/Terbaru pada layar belajar terkunci. Hanya memantau perpindahan aplikasi dan tombol; tidak pernah membaca isi layar.</string>
 
     <!-- Common -->
@@ -106,7 +106,7 @@
     <string name="update_status_default">Pembaruan tetap menjaga semua soal dan pengaturan Anda.</string>
     <string name="update_status_no_browser">Tidak ada browser di perangkat ini. Buka %1$s dari ponsel atau komputer.</string>
     <string name="update_status_install_err">%1$s. Ketuk \"Perbarui Sekarang\" untuk mencoba lagi, atau gunakan \"Unduh Manual\".</string>
-    <string name="update_status_need_perm">Sistem ini memblokir pembaruan mandiri secara default. Izinkan StudyOnTV menginstal aplikasi terlebih dahulu.</string>
+    <string name="update_status_need_perm">Sistem ini memblokir pembaruan mandiri secara default. Izinkan 学了个游戏 menginstal aplikasi terlebih dahulu.</string>
     <string name="update_status_waiting_system">Menunggu sistem menyelesaikan instalasi…</string>
 
     <!-- EducationalVideoActivity -->
@@ -126,7 +126,7 @@
     <!-- GateNotifications / UninstallGuard / DeviceBridge -->
     <string name="notif_channel_guard">Penjaga Waktu Layar</string>
     <string name="notif_channel_alert">Pengingat Belajar</string>
-    <string name="notif_fg_title">StudyOnTV · Penjaga Waktu Layar Aktif</string>
+    <string name="notif_fg_title">学了个游戏 · Penjaga Waktu Layar Aktif</string>
     <string name="notif_fg_text">Ketuk untuk membuka tugas belajar</string>
     <string name="notif_cap_title">Penjaga waktu layar belum aktif</string>
     <string name="notif_cap_text">Izin Tampil di Atas Aplikasi Lain belum diberikan; penghitung waktu dan kunci tidak akan berfungsi. Ketuk untuk mengaktifkan.</string>
@@ -136,8 +136,8 @@
     <string name="notif_a11y_lost_text">Batas waktu layar berisiko dilewati. Ketuk untuk mengaktifkan kembali Aksesibilitas.</string>
     <string name="notif_fallback_title">Waktunya belajar</string>
     <string name="notif_fallback_text">Tidak dapat memunculkan layar belajar (%1$s). Ketuk di sini untuk memulai.</string>
-    <string name="uninstall_disable_warning">Menonaktifkan ini memungkinkan StudyOnTV dihapus dan menghentikan pengelolaan waktu layar. Pastikan Anda adalah orang tua.</string>
-    <string name="uninstall_add_explanation">Jika aktif, anak tidak dapat menghapus StudyOnTV secara langsung. Orang tua harus menonaktifkannya di sini terlebih dahulu.</string>
+    <string name="uninstall_disable_warning">Menonaktifkan ini memungkinkan 学了个游戏 dihapus dan menghentikan pengelolaan waktu layar. Pastikan Anda adalah orang tua.</string>
+    <string name="uninstall_add_explanation">Jika aktif, anak tidak dapat menghapus 学了个游戏 secara langsung. Orang tua harus menonaktifkannya di sini terlebih dahulu.</string>
     <string name="bridge_prompt_quiz_unlock">Masukkan kata sandi orang tua untuk membuka kunci sementara selama %1$d menit</string>
     <string name="bridge_prompt_settings_unlock">Masukkan kata sandi admin untuk mengizinkan Pengaturan Sistem sementara selama 2 menit</string>
 </resources>

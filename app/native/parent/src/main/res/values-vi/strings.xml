@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV Phụ huynh</string>
-    <string name="brand_short">StudyOnTV</string>
+    <string name="app_name">学了个游戏·家长端</string>
+    <string name="brand_short">学了个游戏</string>
 
     <!-- Common -->
     <string name="common_cancel">Hủy</string>
@@ -37,12 +37,12 @@
     <string name="home_manual_err_any">Vui lòng nhập địa chỉ IP hoặc tên miền hợp lệ</string>
     <string name="home_connecting">Đang kết nối tới %1$s…</string>
     <string name="home_connected">Đã kết nối tới \"%1$s\"</string>
-    <string name="home_connect_failed">Không thể truy cập %1$s. Hãy đảm bảo StudyOnTV đang mở trên thiết bị.</string>
+    <string name="home_connect_failed">Không thể truy cập %1$s. Hãy đảm bảo 学了个游戏 đang mở trên thiết bị.</string>
 
     <!-- DeviceConsoleViews -->
     <string name="console_copy_url">Sao chép URL</string>
     <string name="console_offline_title">Không thể truy cập \"%1$s\"</string>
-    <string name="console_offline_desc">Hãy đảm bảo StudyOnTV đang mở trên thiết bị và đã kết nối mạng</string>
+    <string name="console_offline_desc">Hãy đảm bảo 学了个游戏 đang mở trên thiết bị và đã kết nối mạng</string>
     <string name="console_fix_perms">Sửa quyền</string>
 
     <!-- AdbWizardViews -->

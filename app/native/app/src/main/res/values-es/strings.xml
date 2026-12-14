@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV</string>
+    <string name="app_name">学了个游戏</string>
     <string name="navigation_unavailable">No disponible en este momento</string>
-    <string name="accessibility_label">Control de tiempo de pantalla StudyOnTV</string>
-    <string name="notification_listener_label">StudyOnTV · Recuperación en segundo plano (No lee notificaciones)</string>
+    <string name="accessibility_label">Control de tiempo de pantalla 学了个游戏</string>
+    <string name="notification_listener_label">学了个游戏 · Recuperación en segundo plano (No lee notificaciones)</string>
     <string name="accessibility_desc">Gestiona el tiempo de pantalla en TV, móviles y tabletas, muestra tareas de estudio al agotarse el tiempo y filtra las teclas Inicio/Recientes en pantallas de estudio bloqueadas. Solo supervisa cambios de app y teclas; nunca lee el contenido de la pantalla.</string>
 
     <!-- Common -->
@@ -106,7 +106,7 @@
     <string name="update_status_default">Actualizar mantiene intactas todas tus preguntas y ajustes.</string>
     <string name="update_status_no_browser">No hay navegador en este dispositivo. Visita %1$s en un móvil u ordenador.</string>
     <string name="update_status_install_err">%1$s. Toca \"Actualizar ahora\" para reintentar o usa \"Descarga manual\".</string>
-    <string name="update_status_need_perm">Este sistema bloquea las autoactualizaciones por defecto. Permite primero a StudyOnTV instalar apps.</string>
+    <string name="update_status_need_perm">Este sistema bloquea las autoactualizaciones por defecto. Permite primero a 学了个游戏 instalar apps.</string>
     <string name="update_status_waiting_system">Esperando a que el sistema termine la instalación…</string>
 
     <!-- EducationalVideoActivity -->
@@ -126,7 +126,7 @@
     <!-- GateNotifications / UninstallGuard / DeviceBridge -->
     <string name="notif_channel_guard">Control de tiempo de pantalla</string>
     <string name="notif_channel_alert">Alertas de estudio</string>
-    <string name="notif_fg_title">StudyOnTV · Control de tiempo activo</string>
+    <string name="notif_fg_title">学了个游戏 · Control de tiempo activo</string>
     <string name="notif_fg_text">Toca para abrir las tareas de estudio</string>
     <string name="notif_cap_title">El control de tiempo aún no está activo</string>
     <string name="notif_cap_text">Falta el permiso Mostrar sobre otras apps; el conteo y el bloqueo no funcionarán. Toca para activarlo.</string>
@@ -136,8 +136,8 @@
     <string name="notif_a11y_lost_text">El límite de tiempo podría omitirse. Toca para reactivar la Accesibilidad.</string>
     <string name="notif_fallback_title">Hora de estudiar</string>
     <string name="notif_fallback_text">No se pudo mostrar la pantalla de estudio (%1$s). Toca aquí para empezar.</string>
-    <string name="uninstall_disable_warning">Desactivar esto permite desinstalar StudyOnTV y detiene el control de tiempo de pantalla. Confirma que eres padre o madre.</string>
-    <string name="uninstall_add_explanation">Al activarse, los niños no pueden desinstalar StudyOnTV directamente. Los padres deben desactivarlo aquí primero.</string>
+    <string name="uninstall_disable_warning">Desactivar esto permite desinstalar 学了个游戏 y detiene el control de tiempo de pantalla. Confirma que eres padre o madre.</string>
+    <string name="uninstall_add_explanation">Al activarse, los niños no pueden desinstalar 学了个游戏 directamente. Los padres deben desactivarlo aquí primero.</string>
     <string name="bridge_prompt_quiz_unlock">Ingresa la contraseña de padres para desbloquear temporalmente por %1$d minutos</string>
     <string name="bridge_prompt_settings_unlock">Ingresa la contraseña de administrador para permitir Ajustes del sistema durante 2 minutos</string>
 </resources>

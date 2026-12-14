@@ -18,7 +18,7 @@ Home Assistant（下称 HA）管的是**设备层**：电视在哪个信号源�
 原因很直接：本项目判断的是「当前是不是被管控的前台」，HDMI 输入不是 App，门禁覆盖不到这条通道。设备层的锁在电视外面，孩子拿遥控器绕不过去。
 
 ```
-┌────────────────────┐        HTTP 8099         ┌──────────────────┐
+┌────────────────────┐        HTTP 8888         ┌──────────────────┐
 │  电视 / 平板        │ ◄──────────────────────► │ Home Assistant   │
 │  题了个题 App       │   /api/state（只读）      │ 统计 / 面板 / 周报 │
 │  答题门禁 + 配额     │                          └────────┬─────────┘
@@ -29,7 +29,7 @@ Home Assistant（下称 HA）管的是**设备层**：电视在哪个信号源�
 
 ## 二、把状态接进 HA（只读）
 
-设备在局域网内提供 HTTP 服务，默认端口 `8099`，`/api/state` 需要验证，但支持用 `X-Admin-Key` 直接带管理密码，不必先换令牌。
+设备在局域网内提供 HTTP 服务，默认端口 `8888`，`/api/state` 需要验证，但支持用 `X-Admin-Key` 直接带管理密码，不必先换令牌。
 
 先把密码放进 `secrets.yaml`，不要写进会被提交的 YAML 或截图里：
 
@@ -46,7 +46,7 @@ sensor:
   - platform: rest
     name: StudyOnTV Remaining
     unique_id: studyontv_remaining
-    resource: http://<电视IP>:8099/api/state
+    resource: http://<电视IP>:8888/api/state
     headers:
       X-Admin-Key: !secret studyontv_admin_key
     value_template: "{{ (value_json.learning.remainingSeconds / 60) | round(0) }}"
@@ -147,7 +147,7 @@ condition:
 - **管理密码 = 家长验证密码**。接进 HA 后它会被写进 `secrets.yaml`、出现在日志或截图里，建议定期更换，并且不要把 HA 配置公开到公网；
 - **HTTP 是明文的**。只在可信局域网内用，别做端口映射；
 - **两套计时打架**比不装更难排查。先确认「这个时段谁在管」，再看为什么没锁；
-- **App 被杀掉后 8099 不再响应**，HA 侧传感器会失联。要不要做「失联就断网/关机」的兜底，取决于你对误伤的容忍度，建议先只做通知。
+- **App 被杀掉后 8888 不再响应**，HA 侧传感器会失联。要不要做「失联就断网/关机」的兜底，取决于你对误伤的容忍度，建议先只做通知。
 
 ## 六、使用内置自定义集成与快捷控制按钮
 

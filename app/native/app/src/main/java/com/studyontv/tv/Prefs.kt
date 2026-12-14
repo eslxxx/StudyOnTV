@@ -11,7 +11,7 @@ object Prefs {
     private fun sp(c: Context) = c.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
     
-    fun localPort(c: Context): Int = sp(c).getInt("local_port", 8099)
+    fun localPort(c: Context): Int = sp(c).getInt("local_port", 8888)
     fun setLocalPort(c: Context, port: Int) = sp(c).edit().putInt("local_port", port).apply()
 
     fun localBase(c: Context): String = "http://127.0.0.1:" + localPort(c) + "/"
@@ -40,62 +40,6 @@ object Prefs {
     }
 
     
-    fun updateInfo(c: Context): String = sp(c).getString("update_info", "") ?: ""
-    fun setUpdateInfo(c: Context, v: String) = sp(c).edit().putString("update_info", v).apply()
-    fun updateCheckedAt(c: Context): Long = sp(c).getLong("update_checked_at", 0L)
-    fun setUpdateCheckedAt(c: Context, v: Long) = sp(c).edit().putLong("update_checked_at", v).apply()
-    fun updateApi(c: Context): String = sp(c).getString("update_api", "") ?: ""
-    fun setUpdateApi(c: Context, v: String) = sp(c).edit().putString("update_api", v).apply()
-    /** null 表示使用默认镜像列表 */
-    fun updateMirrors(c: Context): String? = sp(c).getString("update_mirrors", null)
-    fun setUpdateMirrors(c: Context, v: String?) = sp(c).edit().apply { if (v == null) remove("update_mirrors") else putString("update_mirrors", v) }.apply()
-    fun updateLastSource(c: Context): String = sp(c).getString("update_last_source", "") ?: ""
-    fun setUpdateLastSource(c: Context, v: String) = sp(c).edit().putString("update_last_source", v).apply()
-    fun updateLog(c: Context): String = sp(c).getString("update_log", "") ?: ""
-    fun setUpdateLog(c: Context, v: String) = sp(c).edit().putString("update_log", v).apply()
-
-    /** 最近一次安装失败的原因（系统 PackageInstaller 返回的原文），装成功后会清空 */
-    fun updateInstallError(c: Context): String = sp(c).getString("update_install_error", "") ?: ""
-    fun setUpdateInstallError(c: Context, v: String) = sp(c).edit().putString("update_install_error", v).apply()
-
-    /**
-     * 在线安装状态快照（JSON）。安装交接后本应用常被小米等系统直接杀掉，
-     * 只放内存会让面板在重启后误以为「从未安装过」；落盘后重启可继续显示「等待确认 / 安装未完成」。
-     */
-    fun installSnapshot(c: Context): String = sp(c).getString("update_install_snapshot", "") ?: ""
-    // 交接安装后进程可能几十毫秒内就被系统杀掉，这里必须用 commit 同步落盘，apply 的异步写可能来不及。
-    fun setInstallSnapshot(c: Context, v: String) {
-        sp(c).edit().putString("update_install_snapshot", v).commit()
-    }
-
-    /**
-     * 本次在线安装使用的系统会话 ID；-1 表示当前没有正在等待确认的会话。
-     * 必须同步落盘：commit 后 ROM 可能在几十毫秒内杀掉进程，而重启时只有这个 ID
-     * 能证明「系统里的会话属于这次安装」，避免把历史遗留会话误当成当前安装。
-     */
-    fun installSessionId(c: Context): Int = sp(c).getInt("update_install_session_id", -1)
-    fun setInstallSessionId(c: Context, v: Int) {
-        sp(c).edit().putInt("update_install_session_id", v).commit()
-    }
-
-    /** 是否在发现新版本时后台自动静默预下载更新包（默认开启，EU Local-Only 恒为 false） */
-    fun autoDownloadUpdate(c: Context): Boolean = sp(c).getBoolean("auto_download_update", true)
-    fun setAutoDownloadUpdate(c: Context, v: Boolean) = sp(c).edit().putBoolean("auto_download_update", v).apply()
-
-    /** 电视版默认开启、手机/平板版默认关闭：开启后在开机/复活通道持有 WRITE_SECURE_SETTINGS 时自动把 adb_enabled 恢复为 1（#228） */
-    fun autoHealAdb(c: Context): Boolean = sp(c).getBoolean("auto_heal_adb", BuildConfig.FLAVOR == "tv")
-    fun setAutoHealAdb(c: Context, v: Boolean) = sp(c).edit().putBoolean("auto_heal_adb", v).apply()
-
-    /** 已在本地完成校验就绪的预下载 APK 版本号与 SHA-256 */
-    fun readyApkVersion(c: Context): String = sp(c).getString("ready_apk_version", "") ?: ""
-    fun setReadyApkVersion(c: Context, v: String) = sp(c).edit().putString("ready_apk_version", v).apply()
-    fun readyApkSha256(c: Context): String = sp(c).getString("ready_apk_sha256", "") ?: ""
-    fun setReadyApkSha256(c: Context, v: String) = sp(c).edit().putString("ready_apk_sha256", v).apply()
-
-    
-    fun updateInProgress(c: Context): Boolean = sp(c).getLong("update_started_at", 0L).let { it > 0 && System.currentTimeMillis() - it < 10 * 60 * 1000 }
-    fun setUpdateInProgress(c: Context, v: Boolean) = sp(c).edit().putLong("update_started_at", if (v) System.currentTimeMillis() else 0L).apply()
-
     fun serviceRunning(c: Context): Boolean = sp(c).getBoolean("service_running", false)
     fun setServiceRunning(c: Context, v: Boolean) = sp(c).edit().putBoolean("service_running", v).apply()
 

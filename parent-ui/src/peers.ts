@@ -73,10 +73,10 @@ export function normalizePeerHost(raw: string): string {
     return `https://${noDefaultPort}`;
   }
   if (cleaned.startsWith('[')) {
-    return /\]:\d+$/.test(cleaned) ? cleaned : `${cleaned}:8099`;
+    return /\]:\d+$/.test(cleaned) ? cleaned : `${cleaned}:8888`;
   }
   if (!cleaned.includes(':')) {
-    return `${cleaned}:8099`;
+    return `${cleaned}:8888`;
   }
   return cleaned;
 }

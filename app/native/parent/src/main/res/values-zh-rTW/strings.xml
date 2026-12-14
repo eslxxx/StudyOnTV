@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">題了個題·家長端</string>
-    <string name="brand_short">題了個題</string>
+    <string name="app_name">学了个游戏·家长端</string>
+    <string name="brand_short">学了个游戏</string>
 
     <!-- Common -->
     <string name="common_cancel">取消</string>
@@ -37,12 +37,12 @@
     <string name="home_manual_err_any">請輸入有效的 IP 或網域</string>
     <string name="home_connecting">正在連線 %1$s…</string>
     <string name="home_connected">已連上「%1$s」</string>
-    <string name="home_connect_failed">連不上 %1$s，請確認裝置已開啟「題了個題」</string>
+    <string name="home_connect_failed">連不上 %1$s，請確認裝置已開啟「学了个游戏」</string>
 
     <!-- DeviceConsoleViews -->
     <string name="console_copy_url">複製網址</string>
     <string name="console_offline_title">連不上「%1$s」</string>
-    <string name="console_offline_desc">請確認裝置已開啟「題了個題」且網路暢通</string>
+    <string name="console_offline_desc">請確認裝置已開啟「学了个游戏」且網路暢通</string>
     <string name="console_fix_perms">修復權限</string>
 
     <!-- AdbWizardViews -->

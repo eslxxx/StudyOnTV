@@ -5,19 +5,44 @@
     android:viewportWidth="320"
     android:viewportHeight="180">
     <path
-        android:fillColor="#0A0F1C"
+        android:fillColor="#052E16"
         android:pathData="M0,0 H320 V180 H0 Z" />
     <path
-        android:fillColor="#1D4ED8"
+        android:fillColor="#16A34A"
         android:pathData="M0,0 H320 V180 H0 Z"
-        android:fillAlpha="0.25" />
+        android:fillAlpha="0.28" />
+    <!-- 左侧圆角图标：书本 + 游戏手柄 -->
     <path
-        android:fillColor="#3B82F6"
-        android:pathData="M40,66 H88 A14,14 0 0 1 102,80 V94 A14,14 0 0 1 88,108 H40 A14,14 0 0 1 26,94 V80 A14,14 0 0 1 40,66 Z" />
+        android:fillColor="#22C55E"
+        android:pathData="M52,46 H112 A18,18 0 0 1 130,64 V116 A18,18 0 0 1 112,134 H52 A18,18 0 0 1 34,116 V64 A18,18 0 0 1 52,46 Z" />
+    <path
+        android:fillColor="#16A34A"
+        android:pathData="M52,46 H82 V134 H52 A18,18 0 0 1 34,116 V64 A18,18 0 0 1 52,46 Z" />
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M55,78 L77,87 L55,96 Z" />
+        android:pathData="M80,68 C73,63 64,62 57,65 V98 C64,95 73,96 80,101 Z" />
     <path
-        android:fillColor="#E8EEF9"
-        android:pathData="M120,72 H276 V82 H120 Z M120,92 H240 V102 H120 Z" />
+        android:fillColor="#FFFFFF"
+        android:pathData="M80,68 C87,63 96,62 103,65 V98 C96,95 87,96 80,101 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#22C55E"
+        android:strokeWidth="3"
+        android:pathData="M92,92 H106 A9,9 0 0 1 115,101 V101 A9,9 0 0 1 106,110 H92 A9,9 0 0 1 83,101 V101 A9,9 0 0 1 92,92 Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M89,99 H93 V95 H96 V99 H100 V102 H96 V106 H93 V102 H89 Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M107,98 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M112,103 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <!-- 右侧文字占位条 -->
+    <path
+        android:fillColor="#E8FBEF"
+        android:pathData="M150,72 H280 V86 H150 Z" />
+    <path
+        android:fillColor="#9BE7B8"
+        android:pathData="M150,96 H240 V106 H150 Z" />
 </vector>

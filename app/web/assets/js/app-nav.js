@@ -21,7 +21,6 @@
     // 右上角顶部导航与更新提示也要能用遥控器选中
     var topNav = $('topNavBtn');
     if (topNav && topNav.style.display !== 'none') list.push(topNav);
-    if ($('updateTip').className.indexOf('show') >= 0) list = list.concat(all('#updateTip .focusable'));
     // 禁用的按钮不进焦点链：听力播完的「播放听力」不能把遥控器焦点吸住
     return list.filter(function (el) { return !el.disabled && (el.offsetWidth > 0 || el.offsetHeight > 0); });
   }
@@ -137,8 +136,6 @@
     if (action === 'hw-clear' && app.clearInlineHandwrite) app.clearInlineHandwrite();
     if (action === 'choose-level') app.start(el.getAttribute('data-level'));
     if (action === 'type-answer' && !state.busy) app.nativeCall('answerText', [state.draft ? state.draft.text : '', state.round && state.round.question ? state.round.question.q : '']);
-    if (action === 'update-go') { var u = window.currentUpdate; if (u) app.nativeCall('installUpdate', [u.url, u.latest, u.notes || '']); }
-    if (action === 'update-close') { $('updateTip').className = 'update-tip'; try { if (window.currentUpdate) window.localStorage.setItem('sotv_update_dismissed', window.currentUpdate.latest); } catch (e) {} if (el.classList.contains('focused')) focusDefault(); }
     if (action === 'parent-unlock') app.requestParentUnlock();
     if (action === 'settings-unlock') app.requestSettingsUnlock();
     if (action === 'open-local-admin') { app.openLocalAdmin(); return; }

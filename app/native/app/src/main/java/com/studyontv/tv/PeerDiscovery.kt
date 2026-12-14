@@ -23,7 +23,7 @@ object PeerDiscovery {
     const val MAGIC_PEER = "SOTV_PEER_V1"
     const val MAX_PACKET_BYTES = 512
     const val DEFAULT_PEER_TTL_MS = 90_000L
-    const val DEFAULT_HTTP_PORT = 8099
+    const val DEFAULT_HTTP_PORT = 8888
 
     data class ParsedLanHost(val ip: String, val port: Int, val scheme: String = "http") {
         val host: String

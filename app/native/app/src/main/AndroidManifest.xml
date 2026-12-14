@@ -34,9 +34,6 @@
     <!-- 语音输入：家长填了 DeepSeek Key 时自己录音上传识别（不填仍然走系统识别器） -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
-    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
-    <!-- 部分 ROM（含小米电视 Android 9）要求该普通权限才让 getMySessions() 返回本应用的安装会话 -->
-    <uses-permission android:name="android.permission.READ_INSTALL_SESSIONS" />
     <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
@@ -105,14 +102,6 @@
         <activity android:name=".EducationalVideoActivity" android:exported="false" android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".UpdateActivity"
-            android:configChanges="orientation|screenSize|keyboardHidden|navigation"
-            android:excludeFromRecents="true"
-            android:launchMode="singleInstance"
-            android:screenOrientation="unspecified"
-            android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen" />
-
-        <activity
             android:name=".OnboardingActivity"
             android:configChanges="orientation|screenSize|keyboardHidden|navigation"
             android:screenOrientation="unspecified" />
@@ -179,17 +168,6 @@
                 android:name="android.content.SyncAdapter"
                 android:resource="@xml/guard_sync" />
         </service>
-
-        <!-- 系统 PackageInstaller 的安装结果回到这里，失败原因写进诊断日志和家长面板 -->
-        <receiver
-            android:name=".UpdateInstallReceiver"
-            android:exported="false" />
-
-        <provider
-            android:name=".ApkProvider"
-            android:authorities="${applicationId}.apk"
-            android:exported="false"
-            android:grantUriPermissions="true" />
 
         <receiver
             android:name=".UninstallGuard"

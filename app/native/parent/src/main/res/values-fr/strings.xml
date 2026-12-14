@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV Parent</string>
-    <string name="brand_short">StudyOnTV</string>
+    <string name="app_name">学了个游戏·家长端</string>
+    <string name="brand_short">学了个游戏</string>
 
     <!-- Common -->
     <string name="common_cancel">Annuler</string>
@@ -37,12 +37,12 @@
     <string name="home_manual_err_any">Veuillez saisir une adresse IP ou un domaine valide</string>
     <string name="home_connecting">Connexion à %1$s…</string>
     <string name="home_connected">Connecté à « %1$s »</string>
-    <string name="home_connect_failed">Impossible de joindre %1$s. Vérifiez que StudyOnTV est ouvert sur l\'appareil.</string>
+    <string name="home_connect_failed">Impossible de joindre %1$s. Vérifiez que 学了个游戏 est ouvert sur l\'appareil.</string>
 
     <!-- DeviceConsoleViews -->
     <string name="console_copy_url">Copier l\'URL</string>
     <string name="console_offline_title">Impossible de joindre « %1$s »</string>
-    <string name="console_offline_desc">Vérifiez que StudyOnTV est ouvert sur l\'appareil et connecté au réseau</string>
+    <string name="console_offline_desc">Vérifiez que 学了个游戏 est ouvert sur l\'appareil et connecté au réseau</string>
     <string name="console_fix_perms">Réparer les autorisations</string>
 
     <!-- AdbWizardViews -->

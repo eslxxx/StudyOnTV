@@ -174,8 +174,6 @@
     if (typeof window.setTimeout === 'function') window.setTimeout(function () { state.fontKey = ''; app.applyFont(); }, 250);
     // 先用上次的主题，避免加载配置前闪一下默认配色
     try { app.applyTheme(window.localStorage.getItem('sotv_mode')); } catch (e) { app.applyTheme('dark'); }
-    // 启动时显示已缓存的更新信息（原生层在页面加载前拿到结果时，回调会丢失）
-    try { var cached = app.nativeCall('updateInfo'); if (cached) window.SOTV_UPDATE(JSON.parse(cached)); } catch (e) {}
     route();
     window.setInterval(pollTick, 2000);
   }
@@ -202,14 +200,6 @@
       var list = app.focusables();
       for (var i = 0; i < list.length; i++) if (list[i].getAttribute('data-action') === 'submit') { app.setFocus(i); break; }
     }
-  };
-  window.SOTV_UPDATE = function (info) {
-    if (!info || !info.latest) return;
-    window.currentUpdate = info;
-    try { if (!info.force && window.localStorage.setItem && window.localStorage.getItem('sotv_update_dismissed') === info.latest) return; } catch (e) {}
-    $('updateText').textContent = info.apkReady ? T('update.ready', { version: info.latest }) : T('update.found', { version: info.latest });
-    if ($('updateGo')) $('updateGo').textContent = info.apkReady ? T('update.btnInstallNow') : T('update.btnUpdate');
-    $('updateTip').className = 'update-tip show';
   };
   // 朗读失败（没有系统语音、云端 Key 不对、语言不支持…）直接显示在电视上，不能再「点了没声音」
   window.SOTV_SPEECH_NOTICE = function (info) {

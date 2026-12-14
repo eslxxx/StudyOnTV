@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">题了个题</string>
+    <string name="app_name">学了个游戏</string>
     <string name="navigation_unavailable">现在暂不可用</string>
-    <string name="accessibility_label">StudyOnTV 屏幕时间守护</string>
-    <string name="notification_listener_label">题了个题 · 后台恢复（不读取通知）</string>
+    <string name="accessibility_label">学了个游戏 屏幕时间守护</string>
+    <string name="notification_listener_label">学了个游戏 · 后台恢复（不读取通知）</string>
     <string name="accessibility_desc">用于管理电视、手机和平板的使用时间，到时显示学习任务，并在受限学习页面过滤遥控器主页键和多任务键。读取应用切换和按键事件，不会读取屏幕内容。</string>
 
     <!-- Common -->
@@ -106,7 +106,7 @@
     <string name="update_status_default">下载后覆盖安装，题库和设置不会丢</string>
     <string name="update_status_no_browser">这台设备没有可用浏览器，请用手机或电脑访问 %1$s</string>
     <string name="update_status_install_err">%1$s。可以点「立即更新」再试一次，或用「手动下载」装。</string>
-    <string name="update_status_need_perm">这套电视系统默认禁止应用自己安装更新，需要先允许「题了个题」安装应用</string>
+    <string name="update_status_need_perm">这套电视系统默认禁止应用自己安装更新，需要先允许「学了个游戏」安装应用</string>
     <string name="update_status_waiting_system">等待系统完成安装…</string>
 
     <!-- EducationalVideoActivity -->
@@ -126,7 +126,7 @@
     <!-- GateNotifications / UninstallGuard / DeviceBridge -->
     <string name="notif_channel_guard">使用时间管理</string>
     <string name="notif_channel_alert">学习提醒</string>
-    <string name="notif_fg_title">题了个题 · 使用时间管理中</string>
+    <string name="notif_fg_title">学了个游戏 · 使用时间管理中</string>
     <string name="notif_fg_text">点击打开学习任务</string>
     <string name="notif_cap_title">使用时间管理还没生效</string>
     <string name="notif_cap_text">缺少悬浮窗权限，计时和答题拦截都不会生效，请点此开启</string>
@@ -136,8 +136,8 @@
     <string name="notif_a11y_lost_text">孩子可能已绕过时间限制，请点此重新开启无障碍服务</string>
     <string name="notif_fallback_title">到学习时间了</string>
     <string name="notif_fallback_text">没自动弹出学习页（%1$s），点这里开始答题</string>
-    <string name="uninstall_disable_warning">关闭后“题了个题”可以被卸载，使用时间管理也会失效。请确认是家长在操作。</string>
-    <string name="uninstall_add_explanation">开启后，孩子无法直接卸载“题了个题”。家长需要先在这里关闭，才能卸载。</string>
+    <string name="uninstall_disable_warning">关闭后“学了个游戏”可以被卸载，使用时间管理也会失效。请确认是家长在操作。</string>
+    <string name="uninstall_add_explanation">开启后，孩子无法直接卸载“学了个游戏”。家长需要先在这里关闭，才能卸载。</string>
     <string name="bridge_prompt_quiz_unlock">输入家长密码，验证后可临时解锁 %1$d 分钟</string>
     <string name="bridge_prompt_settings_unlock">输入管理密码，验证后可临时进入系统设置 2 分钟</string>
 </resources>

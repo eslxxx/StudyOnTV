@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV</string>
+    <string name="app_name">学了个游戏</string>
     <string name="navigation_unavailable">現在利用できません</string>
-    <string name="accessibility_label">StudyOnTV 視聴時間ガード</string>
-    <string name="notification_listener_label">StudyOnTV · バックグラウンド復旧（通知内容は読み取りません）</string>
+    <string name="accessibility_label">学了个游戏 視聴時間ガード</string>
+    <string name="notification_listener_label">学了个游戏 · バックグラウンド復旧（通知内容は読み取りません）</string>
     <string name="accessibility_desc">テレビ・スマホ・タブレットの視聴時間を管理し、制限時間に達すると学習タスクを表示し、ロック中の学習画面でホーム/履歴キーを制御します。アプリの切り替えとキー操作のみを監視し、画面内容は一切読み取りません。</string>
 
     <!-- Common -->
@@ -106,7 +106,7 @@
     <string name="update_status_default">更新しても問題集や設定はすべて保持されます。</string>
     <string name="update_status_no_browser">この端末にブラウザがありません。スマホまたは PC で %1$s を開いてください。</string>
     <string name="update_status_install_err">%1$s。「今すぐ更新」で再試行するか、「手動ダウンロード」をご利用ください。</string>
-    <string name="update_status_need_perm">このシステムでは自動更新が制限されています。先に StudyOnTV にアプリのインストールを許可してください。</string>
+    <string name="update_status_need_perm">このシステムでは自動更新が制限されています。先に 学了个游戏 にアプリのインストールを許可してください。</string>
     <string name="update_status_waiting_system">システムがインストールを完了するのを待っています…</string>
 
     <!-- EducationalVideoActivity -->
@@ -126,7 +126,7 @@
     <!-- GateNotifications / UninstallGuard / DeviceBridge -->
     <string name="notif_channel_guard">視聴時間ガード</string>
     <string name="notif_channel_alert">学習アラート</string>
-    <string name="notif_fg_title">StudyOnTV · 視聴時間ガード稼働中</string>
+    <string name="notif_fg_title">学了个游戏 · 視聴時間ガード稼働中</string>
     <string name="notif_fg_text">タップして学習タスクを開く</string>
     <string name="notif_cap_title">視聴時間ガードがまだ有効ではありません</string>
     <string name="notif_cap_text">重ねて表示の権限がないため、計測やロックが動作しません。タップして有効にしてください。</string>
@@ -136,8 +136,8 @@
     <string name="notif_a11y_lost_text">時間制限が回避される可能性があります。タップしてユーザー補助を再度有効にしてください。</string>
     <string name="notif_fallback_title">学習の時間です</string>
     <string name="notif_fallback_text">学習画面を自動で開けませんでした（%1$s）。ここをタップして開始してください。</string>
-    <string name="uninstall_disable_warning">無効にすると StudyOnTV をアンインストールできるようになり、視聴時間管理が停止します。保護者ご本人であることを確認してください。</string>
-    <string name="uninstall_add_explanation">有効にすると、お子さまが直接 StudyOnTV をアンインストールできなくなります。削除するには保護者がここで先に無効化する必要があります。</string>
+    <string name="uninstall_disable_warning">無効にすると 学了个游戏 をアンインストールできるようになり、視聴時間管理が停止します。保護者ご本人であることを確認してください。</string>
+    <string name="uninstall_add_explanation">有効にすると、お子さまが直接 学了个游戏 をアンインストールできなくなります。削除するには保護者がここで先に無効化する必要があります。</string>
     <string name="bridge_prompt_quiz_unlock">管理パスワードを入力して %1$d 分間一時ロック解除する</string>
     <string name="bridge_prompt_settings_unlock">管理パスワードを入力してシステム設定を2分間一時許可する</string>
 </resources>

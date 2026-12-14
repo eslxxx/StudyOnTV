@@ -369,7 +369,6 @@ object ParentDiag {
         val enabled = telemetryEnabled(activity)
         val items = ArrayList<String>()
         if (!BuildConfig.LOCAL_ONLY) {
-            items.add("检查更新")
             items.add("上报日志")
             items.add(if (enabled) "自动上报日志：开" else "自动上报日志：关")
         } else {
@@ -381,25 +380,12 @@ object ParentDiag {
                 if (BuildConfig.LOCAL_ONLY) return@setItems
                 when (which) {
                     0 -> {
-                        Toast.makeText(activity, "检查中…", Toast.LENGTH_SHORT).show()
-                        ParentUpdater.check(activity, forceRefresh = true) { info, err ->
-                            activity.runOnUiThread {
-                                if (activity.isFinishing) return@runOnUiThread
-                                when {
-                                    info != null -> ParentUpdater.showUpdateDialog(activity, info)
-                                    !err.isNullOrBlank() -> Toast.makeText(activity, "检查失败：$err", Toast.LENGTH_LONG).show()
-                                    else -> Toast.makeText(activity, "已是最新版", Toast.LENGTH_SHORT).show()
-                                }
-                            }
-                        }
-                    }
-                    1 -> {
                         Toast.makeText(activity, "正在上报日志…", Toast.LENGTH_SHORT).show()
                         uploadRuntimeLogsIfDue(activity, force = true) { _, message ->
                             activity.runOnUiThread { Toast.makeText(activity, message, Toast.LENGTH_SHORT).show() }
                         }
                     }
-                    2 -> {
+                    1 -> {
                         setTelemetryEnabled(activity, !enabled)
                         Toast.makeText(
                             activity,

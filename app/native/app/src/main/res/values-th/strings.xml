@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV</string>
+    <string name="app_name">学了个游戏</string>
     <string name="navigation_unavailable">ไม่สามารถใช้งานได้ในขณะนี้</string>
-    <string name="accessibility_label">ตัวจัดการเวลาหน้าจอ StudyOnTV</string>
-    <string name="notification_listener_label">StudyOnTV · กู้คืนการทำงานเบื้องหลัง (ไม่อ่านข้อความแจ้งเตือน)</string>
+    <string name="accessibility_label">ตัวจัดการเวลาหน้าจอ 学了个游戏</string>
+    <string name="notification_listener_label">学了个游戏 · กู้คืนการทำงานเบื้องหลัง (ไม่อ่านข้อความแจ้งเตือน)</string>
     <string name="accessibility_desc">จัดการเวลาหน้าจอบนทีวี โทรศัพท์ และแท็บเล็ต แสดงแบบฝึกหัดเมื่อครบเวลา และป้องกันปุ่ม Home/Recent บนหน้าจอล็อกสำหรับเรียน ตรวจสอบเฉพาะการสลับแอปและปุ่มกดเท่านั้น ไม่อ่านเนื้อหาบนหน้าจอ</string>
 
     <!-- Common -->
@@ -106,7 +106,7 @@
     <string name="update_status_default">การอัปเดตจะยังคงเก็บคลังข้อสอบและการตั้งค่าทั้งหมดไว้เหมือนเดิม</string>
     <string name="update_status_no_browser">ไม่พบเบราว์เซอร์บนอุปกรณ์นี้ กรุณาเปิด %1$s บนมือถือหรือคอมพิวเตอร์</string>
     <string name="update_status_install_err">%1$s แตะ \"อัปเดตเลย\" เพื่อลองใหม่ หรือเลือก \"ดาวน์โหลดด้วยตนเอง\"</string>
-    <string name="update_status_need_perm">ระบบบล็อกการอัปเดตอัตโนมัติอยู่ กรุณาอนุญาตให้ StudyOnTV ติดตั้งแอปก่อน</string>
+    <string name="update_status_need_perm">ระบบบล็อกการอัปเดตอัตโนมัติอยู่ กรุณาอนุญาตให้ 学了个游戏 ติดตั้งแอปก่อน</string>
     <string name="update_status_waiting_system">กำลังรอระบบติดตั้งให้เสร็จสิ้น…</string>
 
     <!-- EducationalVideoActivity -->
@@ -126,7 +126,7 @@
     <!-- GateNotifications / UninstallGuard / DeviceBridge -->
     <string name="notif_channel_guard">ตัวจัดการเวลาหน้าจอ</string>
     <string name="notif_channel_alert">แจ้งเตือนการเรียน</string>
-    <string name="notif_fg_title">StudyOnTV · ตัวจัดการเวลาหน้าจอกำลังทำงาน</string>
+    <string name="notif_fg_title">学了个游戏 · ตัวจัดการเวลาหน้าจอกำลังทำงาน</string>
     <string name="notif_fg_text">แตะเพื่อเปิดแบบฝึกหัด</string>
     <string name="notif_cap_title">ตัวจัดการเวลาหน้าจอยังไม่ทำงาน</string>
     <string name="notif_cap_text">ยังไม่มีสิทธิ์แสดงทับแอปอื่น ระบบจับเวลาและล็อกหน้าจอจะไม่ทำงาน แตะเพื่อเปิดสิทธิ์</string>
@@ -136,8 +136,8 @@
     <string name="notif_a11y_lost_text">การจำกัดเวลาหน้าจออาจถูกข้ามได้ แตะเพื่อเปิดบริการการช่วยการเข้าถึงอีกครั้ง</string>
     <string name="notif_fallback_title">ได้เวลาเรียนแล้ว</string>
     <string name="notif_fallback_text">ไม่สามารถเด้งหน้าจอเรียนขึ้นมาได้ (%1$s) แตะที่นี่เพื่อเริ่ม</string>
-    <string name="uninstall_disable_warning">การปิดสิทธิ์นี้จะทำให้ถอนการติดตั้ง StudyOnTV ได้ และหยุดการจัดการเวลาหน้าจอ กรุณายืนยันว่าคุณเป็นผู้ปกครอง</string>
-    <string name="uninstall_add_explanation">เมื่อเปิดใช้งาน เด็กจะไม่สามารถลบแอป StudyOnTV ได้เอง ผู้ปกครองต้องมาปิดสิทธิ์ที่นี่ก่อนจึงจะถอนการติดตั้งได้</string>
+    <string name="uninstall_disable_warning">การปิดสิทธิ์นี้จะทำให้ถอนการติดตั้ง 学了个游戏 ได้ และหยุดการจัดการเวลาหน้าจอ กรุณายืนยันว่าคุณเป็นผู้ปกครอง</string>
+    <string name="uninstall_add_explanation">เมื่อเปิดใช้งาน เด็กจะไม่สามารถลบแอป 学了个游戏 ได้เอง ผู้ปกครองต้องมาปิดสิทธิ์ที่นี่ก่อนจึงจะถอนการติดตั้งได้</string>
     <string name="bridge_prompt_quiz_unlock">กรอกรหัสผ่านผู้ปกครองเพื่อปลดล็อกชั่วคราว %1$d นาที</string>
     <string name="bridge_prompt_settings_unlock">กรอกรหัสผ่านผู้ดูแลเพื่อเปิดใช้การตั้งค่าระบบชั่วคราว 2 นาที</string>
 </resources>

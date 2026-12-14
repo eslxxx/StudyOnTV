@@ -112,19 +112,13 @@ object St60xApiRegression {
             }
             log.append("PUT /api/config(gradeSubjects)=200 & readback=${readGs}\n")
 
-            // 7. ST-603: GET /api/update & POST /api/update/install
+            // 7. ST-603: 更新接口已移除，应返回 404
             val rUpd = http(port, "GET", "/api/update", token)
-            check(rUpd.code == 200) { "GET /api/update 失败: ${rUpd.code} ${rUpd.body}" }
-            val jUpd = JSONObject(rUpd.body)
-            check(jUpd.has("installState") && jUpd.has("installProgress") && jUpd.has("installMessage")) {
-                "GET /api/update 缺少安装状态字段: ${rUpd.body}"
-            }
+            check(rUpd.code == 404) { "GET /api/update 应返回 404: ${rUpd.code} ${rUpd.body}" }
             val rInst = http(port, "POST", "/api/update/install", token, "{}")
-            check(rInst.code in setOf(200, 202, 400, 403, 409)) {
-                "POST /api/update/install 响应码异常: ${rInst.code} ${rInst.body}"
-            }
-            log.append("GET /api/update=200 (installState=${jUpd.optString("installState")}, progress=${jUpd.optInt("installProgress")})\n")
-            log.append("POST /api/update/install=${rInst.code} (${rInst.body})\n")
+            check(rInst.code == 404) { "POST /api/update/install 应返回 404: ${rInst.code} ${rInst.body}" }
+            log.append("GET /api/update=${rUpd.code}\n")
+            log.append("POST /api/update/install=${rInst.code}\n")
 
             // 8. /admin/ 静态资源
             val rAdmin = http(port, "GET", "/admin/", null)

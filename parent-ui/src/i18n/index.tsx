@@ -35,6 +35,7 @@ async function loadLocalePack(code: LocaleCode): Promise<Dictionary> {
     case 'ru': mod = await import('./locales/ru.json'); break;
     case 'th': mod = await import('./locales/th.json'); break;
     case 'id': mod = await import('./locales/id.json'); break;
+    case 'ug': mod = await import('./locales/ug.json'); break;
     case 'zh-CN': return zhCN;
     case 'en':
     default: return en;
@@ -69,7 +70,11 @@ function notifyListeners() {
 
 export function setActiveLocale(code: LocaleCode) {
   activeCode = code;
-  if (typeof document !== 'undefined') document.documentElement.lang = code;
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = code;
+    // 维吾尔语为从右向左书写，切到 ug 时整体镜像排版
+    document.documentElement.dir = code === 'ug' ? 'rtl' : 'ltr';
+  }
   if (!cache[code]) {
     void loadLocalePack(code).then(() => notifyListeners()).catch(() => {});
   }

@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * 家长端首页：
- * 1. 自动扫描并记住家里运行「题了个题」的电视与平板（支持按 deviceId 自动跟进 IP 变化）；
+ * 1. 自动扫描并记住家里运行「学了个游戏」的电视与平板（支持按 deviceId 自动跟进 IP 变化）；
  * 2. 一键打开任意设备的 `/admin/` 家长管理后台；
  * 3. 一键进入「无线 ADB 一键装电视 / 修权限」向导；
  * 4. 支持手动输入局域网 IP 探测与复制电脑管理网址。
@@ -32,7 +32,6 @@ class ParentHomeActivity : Activity() {
     private lateinit var pullRefresh: ParentPullRefreshLayout
     private lateinit var subtitleView: TextView
     private lateinit var scanStatusView: TextView
-    private lateinit var updateBannerSlot: LinearLayout
     private lateinit var deviceListContainer: LinearLayout
 
     private var devices: List<DeviceStore.SavedDevice> = emptyList()
@@ -52,7 +51,6 @@ class ParentHomeActivity : Activity() {
         setContentView(buildContentView())
         renderDevices()
         triggerLanScan()
-        checkAppUpdate()
     }
 
     override fun onResume() {
@@ -80,7 +78,7 @@ class ParentHomeActivity : Activity() {
         }
         scroll.addView(root)
 
-        // 顶部标题栏：左侧「题了个题 + 版本号」，右侧「添加设备」直达无线安装
+        // 顶部标题栏：左侧「学了个游戏 + 版本号」，右侧「添加设备」直达无线安装
         val header = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -121,13 +119,6 @@ class ParentHomeActivity : Activity() {
         })
         root.addView(header)
         updateNetworkSubtitle()
-
-        updateBannerSlot = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            visibility = View.GONE
-            setPadding(0, ParentUi.dp(this@ParentHomeActivity, 12), 0, 0)
-        }
-        root.addView(updateBannerSlot)
 
         // 设备列表标题 & 在线计数
         val listHeader = LinearLayout(this).apply {
@@ -186,21 +177,6 @@ class ParentHomeActivity : Activity() {
         } else {
             subtitleView.text = ""
             subtitleView.visibility = View.GONE
-        }
-    }
-
-    private fun checkAppUpdate() {
-        ParentUpdater.check(this, forceRefresh = false) { info, _ ->
-            if (info == null || ParentUpdater.isDismissed(this, info.version)) return@check
-            runOnUiThread {
-                if (isFinishing) return@runOnUiThread
-                updateBannerSlot.removeAllViews()
-                updateBannerSlot.addView(ParentUpdater.buildUpdateCard(this, p, info) {
-                    updateBannerSlot.removeAllViews()
-                    updateBannerSlot.visibility = View.GONE
-                })
-                updateBannerSlot.visibility = View.VISIBLE
-            }
         }
     }
 

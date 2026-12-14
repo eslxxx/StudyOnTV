@@ -4,13 +4,33 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- 学了个游戏：绿色圆角底 + 白色「书本 + 游戏手柄」 -->
     <path
-        android:fillColor="#3B82F6"
+        android:fillColor="#22C55E"
         android:pathData="M28,6 H80 A22,22 0 0 1 102,28 V80 A22,22 0 0 1 80,102 H28 A22,22 0 0 1 6,80 V28 A22,22 0 0 1 28,6 Z" />
     <path
-        android:fillColor="#8B5CF6"
+        android:fillColor="#16A34A"
         android:pathData="M28,6 H54 V102 H28 A22,22 0 0 1 6,80 V28 A22,22 0 0 1 28,6 Z" />
+    <!-- 打开的书本 -->
     <path
         android:fillColor="#FFFFFF"
-        android:pathData="M44,36 L74,54 L44,72 Z" />
+        android:pathData="M52,32 C44,26 33,25 25,28 V68 C33,65 44,66 52,72 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52,32 C60,26 71,25 79,28 V68 C71,65 60,66 52,72 Z" />
+    <!-- 游戏手柄，绿色描边把它和书本隔开 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#22C55E"
+        android:strokeWidth="3.5"
+        android:pathData="M66,60 H84 A11,11 0 0 1 95,71 V71 A11,11 0 0 1 84,82 H66 A11,11 0 0 1 55,71 V71 A11,11 0 0 1 66,60 Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M63,69 H68 V64 H71 V69 H76 V72 H71 V77 H68 V72 H63 Z" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M84,67 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
+    <path
+        android:fillColor="#22C55E"
+        android:pathData="M90,73 m-2.4,0 a2.4,2.4 0 1,0 4.8,0 a2.4,2.4 0 1,0 -4.8,0" />
 </vector>

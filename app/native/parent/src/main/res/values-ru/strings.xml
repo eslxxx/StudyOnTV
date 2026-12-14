@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV Родитель</string>
-    <string name="brand_short">StudyOnTV</string>
+    <string name="app_name">学了个游戏·家长端</string>
+    <string name="brand_short">学了个游戏</string>
 
     <!-- Common -->
     <string name="common_cancel">Отмена</string>
@@ -37,12 +37,12 @@
     <string name="home_manual_err_any">Введите корректный IP-адрес или домен</string>
     <string name="home_connecting">Подключение к %1$s…</string>
     <string name="home_connected">Подключено к «%1$s»</string>
-    <string name="home_connect_failed">Не удаётся подключиться к %1$s. Убедитесь, что StudyOnTV открыто на устройстве.</string>
+    <string name="home_connect_failed">Не удаётся подключиться к %1$s. Убедитесь, что 学了个游戏 открыто на устройстве.</string>
 
     <!-- DeviceConsoleViews -->
     <string name="console_copy_url">Копировать URL</string>
     <string name="console_offline_title">Нет связи с «%1$s»</string>
-    <string name="console_offline_desc">Убедитесь, что StudyOnTV открыто на устройстве и подключено к сети</string>
+    <string name="console_offline_desc">Убедитесь, что 学了个游戏 открыто на устройстве и подключено к сети</string>
     <string name="console_fix_perms">Исправить разрешения</string>
 
     <!-- AdbWizardViews -->

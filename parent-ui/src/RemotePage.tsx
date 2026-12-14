@@ -53,13 +53,11 @@ export default function RemotePage({
   state,
   sessionId,
   device,
-  update,
   localOnly,
 }: {
   state: any;
   sessionId: number;
   device?: any;
-  update?: any;
   localOnly?: boolean;
 }) {
   const client = useQueryClient();
@@ -207,7 +205,6 @@ export default function RemotePage({
         supervisionEnabled={supervisionEnabled}
         questionCount={state?.questions}
         device={device}
-        update={update}
         localOnly={localOnly}
       />
 

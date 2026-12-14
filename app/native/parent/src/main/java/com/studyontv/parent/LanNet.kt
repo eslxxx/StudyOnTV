@@ -25,7 +25,7 @@ import java.util.concurrent.TimeUnit
  */
 object LanNet {
     const val DISCOVERY_PORT = 18099
-    const val DEFAULT_HTTP_PORT = 8099
+    const val DEFAULT_HTTP_PORT = 8888
     const val DEFAULT_ADB_PORT = 5555
     const val MAGIC_DISCOVER = "SOTV_DISCOVER_V1"
     const val MAGIC_PEER = "SOTV_PEER_V1"

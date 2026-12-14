@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV Orang Tua</string>
-    <string name="brand_short">StudyOnTV</string>
+    <string name="app_name">学了个游戏·家长端</string>
+    <string name="brand_short">学了个游戏</string>
 
     <!-- Common -->
     <string name="common_cancel">Batal</string>
@@ -37,12 +37,12 @@
     <string name="home_manual_err_any">Masukkan alamat IP atau domain yang valid</string>
     <string name="home_connecting">Menghubungkan ke %1$s…</string>
     <string name="home_connected">Terhubung ke \"%1$s\"</string>
-    <string name="home_connect_failed">Tidak dapat menjangkau %1$s. Pastikan StudyOnTV sedang terbuka di perangkat.</string>
+    <string name="home_connect_failed">Tidak dapat menjangkau %1$s. Pastikan 学了个游戏 sedang terbuka di perangkat.</string>
 
     <!-- DeviceConsoleViews -->
     <string name="console_copy_url">Salin URL</string>
     <string name="console_offline_title">Tidak dapat menjangkau \"%1$s\"</string>
-    <string name="console_offline_desc">Pastikan StudyOnTV terbuka di perangkat dan terhubung ke jaringan</string>
+    <string name="console_offline_desc">Pastikan 学了个游戏 terbuka di perangkat dan terhubung ke jaringan</string>
     <string name="console_fix_perms">Perbaiki Izin</string>
 
     <!-- AdbWizardViews -->

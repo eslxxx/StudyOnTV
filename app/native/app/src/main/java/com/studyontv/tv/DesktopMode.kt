@@ -7,7 +7,7 @@ import android.content.pm.PackageManager
 import org.json.JSONObject
 
 /**
- * 可选的「把题了个题当电视桌面」。
+ * 可选的「把学了个游戏当电视桌面」。
  *
  * Manifest 里的 [.HomeAlias] 默认是 `android:enabled="false"`：不开这个开关，
  * 电视上根本看不到这个桌面选项，锁屏仍走原来的悬浮窗 + 无障碍覆盖。

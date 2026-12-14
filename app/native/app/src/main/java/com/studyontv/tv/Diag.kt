@@ -101,7 +101,6 @@ object Diag {
             .put("uptimeMinutes", android.os.SystemClock.elapsedRealtime() / 60000)
             .put("monitor", GateService.diagnostics(context))
             .put("autostart", Watchdog.report(context))
-            .put("update", Updater.status(context))
 
     fun export(context: Context): ByteArray {
         val out = java.io.ByteArrayOutputStream()
