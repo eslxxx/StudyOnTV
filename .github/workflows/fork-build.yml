@@ -63,25 +63,6 @@ jobs:
               google()
             }
           }
-
-          allprojects {
-            buildscript {
-              repositories.clear()
-              repositories {
-                maven { url ALIYUN_PUBLIC }
-                maven { url ALIYUN_GOOGLE }
-                mavenCentral()
-                google()
-              }
-            }
-            repositories.clear()
-            repositories {
-              maven { url ALIYUN_PUBLIC }
-              maven { url ALIYUN_GOOGLE }
-              mavenCentral()
-              google()
-            }
-          }
           INIT
 
       - name: 安装 parent-ui 依赖
