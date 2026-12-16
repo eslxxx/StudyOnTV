@@ -1,0 +1,116 @@
+name: Fork 构建 APK
+
+on:
+  push:
+    branches: ['custom/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 测试并构建 Debug APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: 设置 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 设置 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: parent-ui/package-lock.json
+
+      - name: 设置 Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.14.3'
+
+      # Maven Central 对 GitHub Actions 共享出口 IP 频繁 429 限流：
+      # init script 把官方仓库整体替换为阿里云镜像（兼容 FAIL_ON_PROJECT_REPOS，只能替换不能追加）
+      - name: 配置 Maven 镜像（缓解 Maven Central 429）
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'INIT'
+          def ALIYUN_PLUGIN = 'https://maven.aliyun.com/repository/gradle-plugin'
+          def ALIYUN_PUBLIC = 'https://maven.aliyun.com/repository/public'
+          def ALIYUN_GOOGLE = 'https://maven.aliyun.com/repository/google'
+
+          settingsEvaluated { script ->
+            script.pluginManagement.repositories.clear()
+            script.pluginManagement.repositories {
+              maven { url ALIYUN_PLUGIN }
+              maven { url ALIYUN_PUBLIC }
+              maven { url ALIYUN_GOOGLE }
+              gradlePluginPortal()
+              mavenCentral()
+              google()
+            }
+            script.dependencyResolutionManagement.repositories.clear()
+            script.dependencyResolutionManagement.repositories {
+              maven { url ALIYUN_PUBLIC }
+              maven { url ALIYUN_GOOGLE }
+              mavenCentral()
+              google()
+            }
+          }
+          INIT
+
+      - name: 安装 parent-ui 依赖
+        working-directory: parent-ui
+        run: npm ci
+
+      - name: 前端类型检查、单测与仓库守卫
+        working-directory: parent-ui
+        run: npm test
+
+      - name: 构建 parent-ui（生成 admin/，Android 编译依赖它）
+        working-directory: parent-ui
+        run: npm run build
+
+      - name: 还原签名 keystore（release 签名，避免 debug 包被系统秒撤无障碍）
+        working-directory: app/native
+        env:
+          WANLEGETI_KEYSTORE_B64: ${{ secrets.WANLEGETI_KEYSTORE_B64 }}
+          WANLEGETI_KEYSTORE_PASS: ${{ secrets.WANLEGETI_KEYSTORE_PASS }}
+        run: |
+          echo "$WANLEGETI_KEYSTORE_B64" | base64 -d > wanlegeti.keystore
+          cat > local.properties <<PROPS
+          KEYSTORE_PATH=$PWD/wanlegeti.keystore
+          KEYSTORE_PASS=$WANLEGETI_KEYSTORE_PASS
+          KEY_ALIAS=wanlegeti
+          KEY_PASS=$WANLEGETI_KEYSTORE_PASS
+          PROPS
+
+      - name: 运行 Android 单元测试并编译 TV + Mobile + Parent APK（release 签名）
+        working-directory: app/native
+        run: gradle testTvDebugUnitTest testMobileDebugUnitTest :parent:testDebugUnitTest assembleTvRelease assembleMobileRelease :parent:assembleRelease --no-daemon
+
+      - name: 上传 APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: wanlegeti-release-apks
+          path: |
+            app/native/app/build/outputs/apk/tv/release/*.apk
+            app/native/app/build/outputs/apk/mobile/release/*.apk
+            app/native/parent/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      - name: 上传测试报告（失败时）
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            app/native/app/build/reports/tests/
+            app/native/parent/build/reports/tests/
+          if-no-files-found: ignore
