@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV</string>
+    <string name="app_name">玩了个题</string>
     <string name="navigation_unavailable">Hiện không khả dụng</string>
-    <string name="accessibility_label">StudyOnTV Bảo vệ Thời gian Xem</string>
-    <string name="notification_listener_label">StudyOnTV · Khôi phục nền (Không đọc thông báo)</string>
+    <string name="accessibility_label">玩了个题 Bảo vệ Thời gian Xem</string>
+    <string name="notification_listener_label">玩了个题 · Khôi phục nền (Không đọc thông báo)</string>
     <string name="accessibility_desc">Quản lý thời gian sử dụng trên TV, điện thoại và máy tính bảng, hiển thị bài tập khi hết giờ và lọc phím Home/Đa nhiệm trên màn hình khóa học tập. Chỉ theo dõi chuyển đổi ứng dụng và phím bấm; tuyệt đối không đọc nội dung màn hình.</string>
 
     <!-- Common -->
@@ -106,7 +106,7 @@
     <string name="update_status_default">Cập nhật sẽ giữ nguyên toàn bộ câu hỏi và cài đặt của bạn.</string>
     <string name="update_status_no_browser">Thiết bị này không có trình duyệt. Hãy truy cập %1$s trên điện thoại hoặc máy tính.</string>
     <string name="update_status_install_err">%1$s. Bấm \"Cập nhật ngay\" để thử lại, hoặc chọn \"Tải thủ công\".</string>
-    <string name="update_status_need_perm">Hệ thống mặc định chặn tự cập nhật. Hãy cấp quyền cho StudyOnTV cài đặt ứng dụng trước.</string>
+    <string name="update_status_need_perm">Hệ thống mặc định chặn tự cập nhật. Hãy cấp quyền cho 玩了个题 cài đặt ứng dụng trước.</string>
     <string name="update_status_waiting_system">Đang chờ hệ thống hoàn tất cài đặt…</string>
 
     <!-- EducationalVideoActivity -->
@@ -126,7 +126,7 @@
     <!-- GateNotifications / UninstallGuard / DeviceBridge -->
     <string name="notif_channel_guard">Bảo vệ Thời gian Xem</string>
     <string name="notif_channel_alert">Nhắc nhở Học tập</string>
-    <string name="notif_fg_title">StudyOnTV · Đang bảo vệ thời gian xem</string>
+    <string name="notif_fg_title">玩了个题 · Đang bảo vệ thời gian xem</string>
     <string name="notif_fg_text">Chạm để mở bài tập</string>
     <string name="notif_cap_title">Bảo vệ thời gian xem chưa được bật</string>
     <string name="notif_cap_text">Thiếu quyền hiển thị trên ứng dụng khác; tính giờ và khóa sẽ không hoạt động. Chạm để bật.</string>
@@ -136,8 +136,8 @@
     <string name="notif_a11y_lost_text">Giới hạn thời gian xem có thể bị vượt qua. Chạm để bật lại Trợ năng.</string>
     <string name="notif_fallback_title">Đến giờ học bài</string>
     <string name="notif_fallback_text">Không thể bật màn hình học tập (%1$s). Chạm vào đây để bắt đầu.</string>
-    <string name="uninstall_disable_warning">Tắt tùy chọn này sẽ cho phép gỡ cài đặt StudyOnTV và dừng quản lý thời gian xem. Vui lòng xác nhận bạn là phụ huynh.</string>
-    <string name="uninstall_add_explanation">Khi bật, trẻ không thể tự gỡ cài đặt StudyOnTV. Phụ huynh cần tắt tại đây trước khi gỡ.</string>
+    <string name="uninstall_disable_warning">Tắt tùy chọn này sẽ cho phép gỡ cài đặt 玩了个题 và dừng quản lý thời gian xem. Vui lòng xác nhận bạn là phụ huynh.</string>
+    <string name="uninstall_add_explanation">Khi bật, trẻ không thể tự gỡ cài đặt 玩了个题. Phụ huynh cần tắt tại đây trước khi gỡ.</string>
     <string name="bridge_prompt_quiz_unlock">Nhập mật khẩu phụ huynh để mở khóa tạm thời trong %1$d phút</string>
     <string name="bridge_prompt_settings_unlock">Nhập mật khẩu quản trị để tạm thời cho phép mở Cài đặt hệ thống trong 2 phút</string>
 </resources>

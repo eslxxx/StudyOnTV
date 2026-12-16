@@ -14,16 +14,16 @@ let device:any={name:'客厅电视 · 开发预览',flavor:'tv',version:'0.3.10'
  monitor:{service:true,overlay:true,usage:true,accessibility:true,accessibilityEnabled:true,notificationListener:true,notificationListenerConnected:true,gate:false,lastTickSeconds:1,lastError:''},
  autostart:{known:true,ok:true,pending:false,via:'boot',startedAfterSeconds:12,bootBroadcast:true,uptimeMinutes:320,accessibility:true},
  keepalive:{ignoringBattery:true,notifications:true,usbDebugging:false,developerOptions:false,sdk:34,manufacturer:'Xiaomi',brand:'Xiaomi',model:'Mi TV 6',android:'12',
-  brandTip:'小米电视：设置 → 应用 → 应用管理 → 题了个题 → 自启动，开启；省电策略设为「无限制」'}};
+  brandTip:'小米电视：设置 → 应用 → 应用管理 → 玩了个题 → 自启动，开启；省电策略设为「无限制」'}};
 let grading:any={mode:'manual',passScore:60,provider:'deepseek',endpoint:'https://api.deepseek.com/v1',model:'deepseek-flash',vision:false,temperature:0,hasKey:false,providers:builtinProviders};
 let integration:any={enabled:false,read:true,control:false,hasToken:false};
 let dailyReport:any={enabled:false,channel:'auto',detectedChannel:'',hasUrl:false,urlHint:'',hasSecret:false,hour:21,minute:0,skipIfIdle:false,status:{}};
 let speech:any={mode:'system',autoRead:false,readLanguage:'',readScope:'question',azureKeySet:false,aliyunSecretSet:false};
 let children:any[]=[{id:'',name:'孩子1',createdAt:Date.now()-86400000,active:true},{id:'c2',name:'小红',createdAt:Date.now(),active:false}];
 let automation:any={sources:[],autoAi:false,minimum:30,batch:10,masteryAttempts:5,masteryAccuracy:90,topic:'',types:['single','text'],running:false,status:{}};
-let bankSources:any[]=[{name:'官方题库',url:'https://cdn.jsdelivr.net/gh/chadyi/StudyOnTV-banks@main/index.json',official:true}];
+let bankSources:any[]=[{name:'官方题库',url:'https://cdn.jsdelivr.net/gh/chadyi/玩了个题-banks@main/index.json',official:true}];
 const marketBanks=[
- {name:'趣味常识 24 题',subject:'综合',level:'小学',count:24,author:'StudyOnTV',license:'CC BY 4.0',description:'语文、数学、科学混编的趣味小知识，适合饭后随口一问。',url:'https://cdn.jsdelivr.net/gh/chadyi/StudyOnTV-banks@main/banks/open-play.json',source:'官方题库'},
+ {name:'趣味常识 24 题',subject:'综合',level:'小学',count:24,author:'玩了个题',license:'CC BY 4.0',description:'语文、数学、科学混编的趣味小知识，适合饭后随口一问。',url:'https://cdn.jsdelivr.net/gh/chadyi/玩了个题-banks@main/banks/open-play.json',source:'官方题库'},
  {name:'二年级口算 60 题',subject:'数学',level:'二年级',count:60,author:'小红妈妈',license:'CC BY-SA 4.0',description:'100 以内加减法口算，难度循序渐进。',url:'https://example.com/banks/math-2.json',source:'家长共享'}
 ];
 const previewFetchedBank={name:'趣味常识',items:[

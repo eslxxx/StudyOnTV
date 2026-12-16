@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV</string>
+    <string name="app_name">玩了个题</string>
     <string name="navigation_unavailable">Сейчас недоступно</string>
-    <string name="accessibility_label">Контроль экранного времени StudyOnTV</string>
-    <string name="notification_listener_label">StudyOnTV · Восстановление в фоне (не читает уведомления)</string>
+    <string name="accessibility_label">Контроль экранного времени 玩了个题</string>
+    <string name="notification_listener_label">玩了个题 · Восстановление в фоне (не читает уведомления)</string>
     <string name="accessibility_desc">Управляет экранным временем на ТВ, телефонах и планшетах, показывает учебные задания по истечении лимита и блокирует кнопки «Домой» и «Недавние» на экране блокировки. Отслеживает только переключение приложений и нажатия клавиш; никогда не читает содержимое экрана.</string>
 
     <!-- Common -->
@@ -106,7 +106,7 @@
     <string name="update_status_default">При обновлении все ваши вопросы и настройки останутся в сохранности.</string>
     <string name="update_status_no_browser">На этом устройстве нет браузера. Откройте %1$s на телефоне или компьютере.</string>
     <string name="update_status_install_err">%1$s. Нажмите «Обновить сейчас» для повтора или выберите «Скачать вручную».</string>
-    <string name="update_status_need_perm">Система по умолчанию блокирует самообновление. Сначала разрешите StudyOnTV установку приложений.</string>
+    <string name="update_status_need_perm">Система по умолчанию блокирует самообновление. Сначала разрешите 玩了个题 установку приложений.</string>
     <string name="update_status_waiting_system">Ожидание завершения установки системой…</string>
 
     <!-- EducationalVideoActivity -->
@@ -126,7 +126,7 @@
     <!-- GateNotifications / UninstallGuard / DeviceBridge -->
     <string name="notif_channel_guard">Контроль экранного времени</string>
     <string name="notif_channel_alert">Уведомления об обучении</string>
-    <string name="notif_fg_title">StudyOnTV · Контроль экранного времени активен</string>
+    <string name="notif_fg_title">玩了个题 · Контроль экранного времени активен</string>
     <string name="notif_fg_text">Нажмите, чтобы открыть учебные задания</string>
     <string name="notif_cap_title">Контроль экранного времени ещё не активен</string>
     <string name="notif_cap_text">Нет разрешения «Поверх других приложений» — учёт и блокировка не работают. Нажмите, чтобы включить.</string>
@@ -136,8 +136,8 @@
     <string name="notif_a11y_lost_text">Ограничение экранного времени можно обойти. Нажмите, чтобы снова включить спец. возможности.</string>
     <string name="notif_fallback_title">Пора учиться</string>
     <string name="notif_fallback_text">Не удалось показать экран обучения (%1$s). Нажмите здесь, чтобы начать.</string>
-    <string name="uninstall_disable_warning">Отключение позволит удалить StudyOnTV и остановит контроль экранного времени. Подтвердите, что вы родитель.</string>
-    <string name="uninstall_add_explanation">Когда защита включена, дети не могут удалить StudyOnTV напрямую. Для удаления родитель должен сначала отключить её здесь.</string>
+    <string name="uninstall_disable_warning">Отключение позволит удалить 玩了个题 и остановит контроль экранного времени. Подтвердите, что вы родитель.</string>
+    <string name="uninstall_add_explanation">Когда защита включена, дети не могут удалить 玩了个题 напрямую. Для удаления родитель должен сначала отключить её здесь.</string>
     <string name="bridge_prompt_quiz_unlock">Введите пароль родителя для временной разблокировки на %1$d мин</string>
     <string name="bridge_prompt_settings_unlock">Введите пароль администратора, чтобы временно открыть системные настройки на 2 минуты</string>
 </resources>

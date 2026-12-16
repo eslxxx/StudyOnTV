@@ -172,8 +172,8 @@ export default function DeviceUpdateSection({
     /xiaomi|redmi|poco/i.test(`${deviceData?.manufacturer || ''} ${deviceData?.model || ''}`);
   const apkName =
     deviceData?.flavor === 'tv'
-      ? `StudyOnTV-Android-TV-v${latestVer}.apk`
-      : `StudyOnTV-Mobile-v${latestVer}.apk`;
+      ? `玩了个题-Android-TV-v${latestVer}.apk`
+      : `玩了个题-Mobile-v${latestVer}.apk`;
   const adbScript = `adb connect ${deviceData?.ip || t('device.t177')}:5555\nadb install -r ${apkName}`;
 
   return (

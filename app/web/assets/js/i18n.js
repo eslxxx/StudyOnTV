@@ -1,4 +1,4 @@
-// StudyOnTV 学习页轻量多语言运行时（严格 ES5，兼容 Android 5/6 老旧 WebView）
+// 玩了个题 学习页轻量多语言运行时（严格 ES5，兼容 Android 5/6 老旧 WebView）
 (function (root) {
   var SUPPORTED = ['zh-CN', 'zh-TW', 'en', 'vi', 'ja', 'ko', 'es', 'fr', 'de', 'ru', 'th', 'id'];
   var cache = {};

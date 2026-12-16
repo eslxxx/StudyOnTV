@@ -149,7 +149,7 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
 
  const base=resolveAgentBaseUrl();
  const scopeDesc=[aiForm.level.trim(),aiForm.subject.trim(),aiForm.topic.trim()].filter(Boolean).join(' · ')||t('bank.t032');
- const agentPrompt=`请给「题了个题」出 ${aiForm.count} 道题，范围：${scopeDesc}${aiForm.fromWrongBook?t('bank.t033'):''}。\n只返回 JSON：{"items":[{"type":"single","q":"题干","a":["选项A","选项B"],"k":1,"difficulty":2,"subject":"${aiForm.subject.trim()||t('bank.t002')}","level":"${aiForm.level.trim()||t('bank.t034')}","bank":"${aiForm.bank.trim()||'默认题库'}","tip":"解析"}]}\ntype 可用 single / multiple（correctIndices）/ boolean（a 固定 ["正确","错误"]，k 0 或 1）/ text（answers）/ subjective（modelAnswer、rubric）。\n难度 1-5，题干不要 HTML。完整字段和示例：https://github.com/chadyi/StudyOnTV/blob/main/docs/question-format.md`;
+ const agentPrompt=`请给「玩了个题」出 ${aiForm.count} 道题，范围：${scopeDesc}${aiForm.fromWrongBook?t('bank.t033'):''}。\n只返回 JSON：{"items":[{"type":"single","q":"题干","a":["选项A","选项B"],"k":1,"difficulty":2,"subject":"${aiForm.subject.trim()||t('bank.t002')}","level":"${aiForm.level.trim()||t('bank.t034')}","bank":"${aiForm.bank.trim()||'默认题库'}","tip":"解析"}]}\ntype 可用 single / multiple（correctIndices）/ boolean（a 固定 ["正确","错误"]，k 0 或 1）/ text（answers）/ subjective（modelAnswer、rubric）。\n难度 1-5，题干不要 HTML。完整字段和示例：https://github.com/chadyi/玩了个题/blob/main/docs/question-format.md`;
  const jsonPrompt=agentPrompt+t('bank.t035', { p1: base });
  const aiSelected=aiItems.filter((q:any)=>q.include).length;
 
@@ -298,7 +298,7 @@ export default function AiGenerateDialog({open,onOpenChange,sessionId,onOpenImpo
       <div className="flex flex-wrap gap-1.5">{['WorkBuddy','Codex',t('bank.t073'),t('bank.t074'),'Kimi',t('bank.t075'),t('bank.t076'),t('bank.t077')].map(name=><Badge key={name} variant="outline">{name}</Badge>)}</div>
       <Alert><AlertDescription>{t('bank.t078')}</AlertDescription></Alert>
       <ol className="list-decimal space-y-1 ps-4 text-sm leading-6 text-muted-foreground"><li>{t('bank.t079')}{base}{t('bank.t080')}</li><li>{t('bank.t081')}</li><li>{t('bank.t082')}</li></ol>
-      <Toolbar className="flex-wrap"><ToolbarGroup><Button size="sm" onClick={()=>copy(jsonPrompt)}><Copy/>{t('bank.t083')}</Button><Button size="sm" variant="outline" onClick={()=>copy('https://github.com/chadyi/StudyOnTV/blob/main/docs/ai-api.md')}><ExternalLink/>{t('bank.t084')}</Button></ToolbarGroup></Toolbar>
+      <Toolbar className="flex-wrap"><ToolbarGroup><Button size="sm" onClick={()=>copy(jsonPrompt)}><Copy/>{t('bank.t083')}</Button><Button size="sm" variant="outline" onClick={()=>copy('https://github.com/chadyi/玩了个题/blob/main/docs/ai-api.md')}><ExternalLink/>{t('bank.t084')}</Button></ToolbarGroup></Toolbar>
      </UiField>
      <UiField>
       <FieldTitle className="flex items-center gap-2"><FileJson className="size-4 text-primary"/>{t('bank.t085')}</FieldTitle>

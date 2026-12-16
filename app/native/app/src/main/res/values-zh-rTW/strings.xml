@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">題了個題</string>
     <string name="navigation_unavailable">目前暫時無法使用</string>
-    <string name="accessibility_label">StudyOnTV 螢幕時間守護</string>
+    <string name="accessibility_label">玩了个题 螢幕時間守護</string>
     <string name="notification_listener_label">題了個題 · 背景恢復（不讀取通知）</string>
     <string name="accessibility_desc">用於管理電視、手機和平板的使用時間，時間到時顯示學習任務，並在受限學習頁面過濾遙控器首頁鍵與多工鍵。僅讀取應用程式切換與按鍵事件，不會讀取螢幕內容。</string>
 

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV</string>
+    <string name="app_name">玩了个题</string>
     <string name="navigation_unavailable">Indisponible pour le moment</string>
-    <string name="accessibility_label">Garde du temps d\'écran StudyOnTV</string>
-    <string name="notification_listener_label">StudyOnTV · Récupération en arrière-plan (ne lit pas les notifications)</string>
+    <string name="accessibility_label">Garde du temps d\'écran 玩了个题</string>
+    <string name="notification_listener_label">玩了个题 · Récupération en arrière-plan (ne lit pas les notifications)</string>
     <string name="accessibility_desc">Gère le temps d\'écran sur TV, téléphones et tablettes, affiche des exercices lorsque le temps est écoulé et filtre les touches Accueil/Récents sur les écrans verrouillés. Surveille uniquement les changements d\'application et les touches ; ne lit jamais le contenu de l\'écran.</string>
 
     <!-- Common -->
@@ -106,7 +106,7 @@
     <string name="update_status_default">La mise à jour conserve intactes toutes vos questions et réglages.</string>
     <string name="update_status_no_browser">Aucun navigateur disponible sur cet appareil. Visitez %1$s sur un téléphone ou un ordinateur.</string>
     <string name="update_status_install_err">%1$s. Appuyez sur « Mettre à jour » pour réessayer, ou utilisez « Téléchargement manuel ».</string>
-    <string name="update_status_need_perm">Ce système bloque les mises à jour automatiques par défaut. Autorisez d\'abord StudyOnTV à installer des applications.</string>
+    <string name="update_status_need_perm">Ce système bloque les mises à jour automatiques par défaut. Autorisez d\'abord 玩了个题 à installer des applications.</string>
     <string name="update_status_waiting_system">En attente de la fin de l\'installation par le système…</string>
 
     <!-- EducationalVideoActivity -->
@@ -126,7 +126,7 @@
     <!-- GateNotifications / UninstallGuard / DeviceBridge -->
     <string name="notif_channel_guard">Garde du temps d\'écran</string>
     <string name="notif_channel_alert">Alertes d\'étude</string>
-    <string name="notif_fg_title">StudyOnTV · Garde du temps d\'écran active</string>
+    <string name="notif_fg_title">玩了个题 · Garde du temps d\'écran active</string>
     <string name="notif_fg_text">Touchez pour ouvrir les exercices</string>
     <string name="notif_cap_title">La garde du temps d\'écran n\'est pas encore active</string>
     <string name="notif_cap_text">L\'autorisation de superposition manque ; le chronomètre et les blocages ne fonctionneront pas. Touchez pour activer.</string>
@@ -136,8 +136,8 @@
     <string name="notif_a11y_lost_text">La limite de temps d\'écran risque d\'être contournée. Touchez pour réactiver l\'accessibilité.</string>
     <string name="notif_fallback_title">C\'est l\'heure de réviser</string>
     <string name="notif_fallback_text">Impossible d\'afficher l\'écran d\'étude (%1$s). Touchez ici pour démarrer.</string>
-    <string name="uninstall_disable_warning">Désactiver cette option permet de désinstaller StudyOnTV et arrête la gestion du temps d\'écran. Confirmez que vous êtes un parent.</string>
-    <string name="uninstall_add_explanation">Une fois activée, les enfants ne peuvent pas désinstaller StudyOnTV directement. Les parents doivent d\'abord la désactiver ici.</string>
+    <string name="uninstall_disable_warning">Désactiver cette option permet de désinstaller 玩了个题 et arrête la gestion du temps d\'écran. Confirmez que vous êtes un parent.</string>
+    <string name="uninstall_add_explanation">Une fois activée, les enfants ne peuvent pas désinstaller 玩了个题 directement. Les parents doivent d\'abord la désactiver ici.</string>
     <string name="bridge_prompt_quiz_unlock">Saisissez le mot de passe parent pour déverrouiller temporairement pendant %1$d minutes</string>
     <string name="bridge_prompt_settings_unlock">Saisissez le mot de passe parent pour autoriser temporairement les Paramètres système pendant 2 minutes</string>
 </resources>

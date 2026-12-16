@@ -198,7 +198,7 @@ internal object TvRemoteService {
             "force-stop" -> {
                 val pkg = validatePackage(packageName)
                 require(pkg != context.packageName && pkg != "android" && pkg != "com.android.systemui") {
-                    "为防止失控，不允许强停系统核心或题了个题本身"
+                    "为防止失控，不允许强停系统核心或玩了个题本身"
                 }
                 exec(context, store, "am force-stop $pkg", 6_000)
             }

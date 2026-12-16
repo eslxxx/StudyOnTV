@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">StudyOnTV</string>
+    <string name="app_name">玩了个题</string>
     <string name="navigation_unavailable">Unavailable right now</string>
-    <string name="accessibility_label">StudyOnTV Screen Time Guard</string>
-    <string name="notification_listener_label">StudyOnTV · Background Recovery (Does not read notifications)</string>
+    <string name="accessibility_label">玩了个题 Screen Time Guard</string>
+    <string name="notification_listener_label">玩了个题 · Background Recovery (Does not read notifications)</string>
     <string name="accessibility_desc">Manages screen time on TVs, phones, and tablets, displays study tasks when time is up, and filters Home/Recents keys on locked study screens. Only monitors app switches and key events; never reads screen content.</string>
 
     <!-- Common -->
@@ -106,7 +106,7 @@
     <string name="update_status_default">Updating keeps all your questions and settings intact.</string>
     <string name="update_status_no_browser">No browser available on this device. Visit %1$s on a phone or computer.</string>
     <string name="update_status_install_err">%1$s. Tap \"Update Now\" to retry, or use \"Manual Download\".</string>
-    <string name="update_status_need_perm">This system blocks self-updates by default. Allow StudyOnTV to install apps first.</string>
+    <string name="update_status_need_perm">This system blocks self-updates by default. Allow 玩了个题 to install apps first.</string>
     <string name="update_status_waiting_system">Waiting for system to finish installation…</string>
 
     <!-- EducationalVideoActivity -->
@@ -126,7 +126,7 @@
     <!-- GateNotifications / UninstallGuard / DeviceBridge -->
     <string name="notif_channel_guard">Screen Time Guard</string>
     <string name="notif_channel_alert">Study Alerts</string>
-    <string name="notif_fg_title">StudyOnTV · Screen Time Guard Active</string>
+    <string name="notif_fg_title">玩了个题 · Screen Time Guard Active</string>
     <string name="notif_fg_text">Tap to open study tasks</string>
     <string name="notif_cap_title">Screen time guard is not active yet</string>
     <string name="notif_cap_text">Overlay permission is missing; timing and locks will not work. Tap to enable.</string>
@@ -136,8 +136,8 @@
     <string name="notif_a11y_lost_text">Screen time limit may be bypassed. Tap to re-enable Accessibility.</string>
     <string name="notif_fallback_title">Time to study</string>
     <string name="notif_fallback_text">Could not pop up study screen (%1$s). Tap here to start.</string>
-    <string name="uninstall_disable_warning">Disabling this allows StudyOnTV to be uninstalled and stops screen time management. Please confirm you are a parent.</string>
-    <string name="uninstall_add_explanation">When enabled, kids cannot uninstall StudyOnTV directly. Parents must disable it here first to uninstall.</string>
+    <string name="uninstall_disable_warning">Disabling this allows 玩了个题 to be uninstalled and stops screen time management. Please confirm you are a parent.</string>
+    <string name="uninstall_add_explanation">When enabled, kids cannot uninstall 玩了个题 directly. Parents must disable it here first to uninstall.</string>
     <string name="bridge_prompt_quiz_unlock">Enter parent password to temporarily unlock for %1$d minutes</string>
     <string name="bridge_prompt_settings_unlock">Enter admin password to temporarily allow System Settings for 2 minutes</string>
 </resources>

@@ -275,7 +275,7 @@ object ApkInstaller {
         }
         if (!canInstall(ctx)) {
             // Android 8 起「安装未知应用」是按应用授权的，没开的话调起安装器只会失败，先把话说清楚
-            lastError = "系统还没允许「题了个题」安装应用"
+            lastError = "系统还没允许「玩了个题」安装应用"
             Diag.warn("Install", "canRequestPackageInstalls=false, install not started")
             return false
         }
