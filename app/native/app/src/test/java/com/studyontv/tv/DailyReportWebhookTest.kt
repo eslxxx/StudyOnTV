@@ -136,7 +136,7 @@ class DailyReportWebhookTest {
         assertNotNull(DailyReportWebhook.verifyProviderResponse("dingtalk", 200, """{"errcode":310000,"errmsg":"sign not match"}"""))
 
         val bark = DailyReportWebhook.buildPayload("bark", report)
-        assertEquals("题了个题", bark.getString("group"))
+        assertEquals("玩了个题", bark.getString("group"))
         assertTrue(bark.getString("body").contains("待家长批改：1 题"))
         assertNull(DailyReportWebhook.verifyProviderResponse("bark", 200, """{"code":200,"message":"success"}"""))
         assertNotNull(DailyReportWebhook.verifyProviderResponse("bark", 200, """{"code":400,"message":"failed to get device token"}"""))
