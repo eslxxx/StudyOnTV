@@ -36,45 +36,50 @@ jobs:
           gradle-version: '8.14.3'
 
       # Maven Central 对 GitHub Actions 共享出口 IP 频繁 429 限流：
-      # 通过 init script 把仓库替换为阿里云镜像（回退顺序：镜像 → 官方源）
+      # init script 把官方仓库整体替换为阿里云镜像（兼容 FAIL_ON_PROJECT_REPOS，只能替换不能追加）
       - name: 配置 Maven 镜像（缓解 Maven Central 429）
         run: |
           mkdir -p ~/.gradle/init.d
           cat > ~/.gradle/init.d/mirror.gradle <<'INIT'
-          allprojects {
-            buildscript {
-              repositories {
-                maven { url 'https://maven.aliyun.com/repository/public' }
-                maven { url 'https://maven.aliyun.com/repository/google' }
-                mavenCentral()
-                google()
-              }
+          def ALIYUN_PLUGIN = 'https://maven.aliyun.com/repository/gradle-plugin'
+          def ALIYUN_PUBLIC = 'https://maven.aliyun.com/repository/public'
+          def ALIYUN_GOOGLE = 'https://maven.aliyun.com/repository/google'
+
+          settingsEvaluated { script ->
+            script.pluginManagement.repositories.clear()
+            script.pluginManagement.repositories {
+              maven { url ALIYUN_PLUGIN }
+              maven { url ALIYUN_PUBLIC }
+              maven { url ALIYUN_GOOGLE }
+              gradlePluginPortal()
+              mavenCentral()
+              google()
             }
-            repositories {
-              maven { url 'https://maven.aliyun.com/repository/public' }
-              maven { url 'https://maven.aliyun.com/repository/google' }
+            script.dependencyResolutionManagement.repositories.clear()
+            script.dependencyResolutionManagement.repositories {
+              maven { url ALIYUN_PUBLIC }
+              maven { url ALIYUN_GOOGLE }
               mavenCentral()
               google()
             }
           }
-          settingsEvaluated { script ->
-            script.pluginManagement {
+
+          allprojects {
+            buildscript {
+              repositories.clear()
               repositories {
-                maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
-                maven { url 'https://maven.aliyun.com/repository/public' }
-                maven { url 'https://maven.aliyun.com/repository/google' }
-                gradlePluginPortal()
+                maven { url ALIYUN_PUBLIC }
+                maven { url ALIYUN_GOOGLE }
                 mavenCentral()
                 google()
               }
             }
-            script.dependencyResolutionManagement {
-              repositories {
-                maven { url 'https://maven.aliyun.com/repository/public' }
-                maven { url 'https://maven.aliyun.com/repository/google' }
-                mavenCentral()
-                google()
-              }
+            repositories.clear()
+            repositories {
+              maven { url ALIYUN_PUBLIC }
+              maven { url ALIYUN_GOOGLE }
+              mavenCentral()
+              google()
             }
           }
           INIT
