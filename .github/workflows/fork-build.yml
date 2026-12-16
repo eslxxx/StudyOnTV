@@ -47,18 +47,32 @@ jobs:
         working-directory: parent-ui
         run: npm run build
 
-      - name: 运行 Android 单元测试并编译 TV + Mobile + Parent Debug APK
+      - name: 还原签名 keystore（release 签名，避免 debug 包被系统秒撤无障碍）
         working-directory: app/native
-        run: gradle testTvDebugUnitTest testMobileDebugUnitTest :parent:testDebugUnitTest assembleTvDebug assembleMobileDebug :parent:assembleDebug --no-daemon
+        env:
+          WANLEGETI_KEYSTORE_B64: ${{ secrets.WANLEGETI_KEYSTORE_B64 }}
+          WANLEGETI_KEYSTORE_PASS: ${{ secrets.WANLEGETI_KEYSTORE_PASS }}
+        run: |
+          echo "$WANLEGETI_KEYSTORE_B64" | base64 -d > wanlegeti.keystore
+          cat > local.properties <<PROPS
+          KEYSTORE_PATH=$PWD/wanlegeti.keystore
+          KEYSTORE_PASS=$WANLEGETI_KEYSTORE_PASS
+          KEY_ALIAS=wanlegeti
+          KEY_PASS=$WANLEGETI_KEYSTORE_PASS
+          PROPS
+
+      - name: 运行 Android 单元测试并编译 TV + Mobile + Parent APK（release 签名）
+        working-directory: app/native
+        run: gradle testTvDebugUnitTest testMobileDebugUnitTest :parent:testDebugUnitTest assembleTvRelease assembleMobileRelease :parent:assembleRelease --no-daemon
 
       - name: 上传 APK
         uses: actions/upload-artifact@v4
         with:
-          name: xuelegame-debug-apks
+          name: wanlegeti-release-apks
           path: |
-            app/native/app/build/outputs/apk/tv/debug/*.apk
-            app/native/app/build/outputs/apk/mobile/debug/*.apk
-            app/native/parent/build/outputs/apk/debug/*.apk
+            app/native/app/build/outputs/apk/tv/release/*.apk
+            app/native/app/build/outputs/apk/mobile/release/*.apk
+            app/native/parent/build/outputs/apk/release/*.apk
           if-no-files-found: error
 
       - name: 上传测试报告（失败时）
