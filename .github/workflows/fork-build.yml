@@ -35,6 +35,50 @@ jobs:
         with:
           gradle-version: '8.14.3'
 
+      # Maven Central 对 GitHub Actions 共享出口 IP 频繁 429 限流：
+      # 通过 init script 把仓库替换为阿里云镜像（回退顺序：镜像 → 官方源）
+      - name: 配置 Maven 镜像（缓解 Maven Central 429）
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'INIT'
+          allprojects {
+            buildscript {
+              repositories {
+                maven { url 'https://maven.aliyun.com/repository/public' }
+                maven { url 'https://maven.aliyun.com/repository/google' }
+                mavenCentral()
+                google()
+              }
+            }
+            repositories {
+              maven { url 'https://maven.aliyun.com/repository/public' }
+              maven { url 'https://maven.aliyun.com/repository/google' }
+              mavenCentral()
+              google()
+            }
+          }
+          settingsEvaluated { script ->
+            script.pluginManagement {
+              repositories {
+                maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+                maven { url 'https://maven.aliyun.com/repository/public' }
+                maven { url 'https://maven.aliyun.com/repository/google' }
+                gradlePluginPortal()
+                mavenCentral()
+                google()
+              }
+            }
+            script.dependencyResolutionManagement {
+              repositories {
+                maven { url 'https://maven.aliyun.com/repository/public' }
+                maven { url 'https://maven.aliyun.com/repository/google' }
+                mavenCentral()
+                google()
+              }
+            }
+          }
+          INIT
+
       - name: 安装 parent-ui 依赖
         working-directory: parent-ui
         run: npm ci
