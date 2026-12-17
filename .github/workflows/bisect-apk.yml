@@ -1,0 +1,103 @@
+name: APK 二分排查（定位闪退原因）
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bisect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载官方 APK 并校验
+        run: |
+          curl -sSL --retry 3 -o official.apk "https://github.com/chadyi/StudyOnTV/releases/download/v0.6.8/StudyOnTV-Mobile-v0.6.8.apk"
+          echo "3ff0ba8a316021f3490d654935f5e563b3687d3058c652389684101da8d88d3b  official.apk" | sha256sum -c -
+
+      - name: 生成内容变体
+        run: |
+          python3 - <<'PY'
+          import zipfile, hashlib, struct, zlib
+          SRC = 'official.apk'
+          pairs_zh = [('题了个题', '玩了个题'), ('題了個題', '玩了個題')]
+          pair_brand = [('StudyOnTV', 'WanLeGeTi')]
+          def apply(data, pairs):
+              for old, new in pairs:
+                  for enc in ('utf-8', 'utf-16le'):
+                      data = data.replace(old.encode(enc), new.encode(enc))
+              return data
+          def rewrite(dst, mode):
+              zin = zipfile.ZipFile(SRC)
+              zout = zipfile.ZipFile(dst, 'w')
+              for info in zin.infolist():
+                  name = info.filename
+                  if name.startswith('META-INF/') and name.upper().endswith(('.SF','.RSA','.DSA','.EC','.MF')):
+                      continue
+                  if name.endswith('/'):
+                      continue
+                  data = zin.read(name)
+                  before = data
+                  if name == 'resources.arsc' and mode in ('arsc', 'all'):
+                      data = apply(data, pairs_zh + pair_brand)
+                  elif name.endswith('.dex') and mode in ('dex', 'all'):
+                      data = apply(data, pairs_zh)
+                      if data != before:
+                          buf = bytearray(data)
+                          buf[12:32] = hashlib.sha1(bytes(buf[32:])).digest()
+                          struct.pack_into('<I', buf, 8, zlib.adler32(bytes(buf[12:])) & 0xffffffff)
+                          data = bytes(buf)
+                  elif mode in ('assets', 'all') and name.startswith('assets/admin/') and name.endswith(('.json','.html','.js','.css','.webmanifest','.txt')):
+                      data = apply(data, pairs_zh)
+                  elif mode in ('assets', 'all') and not name.startswith('assets/admin/') and name.startswith('assets/') and name.endswith(('.json','.html','.js','.css','.webmanifest','.txt')):
+                      data = apply(data, pairs_zh + pair_brand)
+                  zi = zipfile.ZipInfo(name, date_time=info.date_time)
+                  zi.compress_type = info.compress_type
+                  zi.external_attr = info.external_attr
+                  zi.internal_attr = info.internal_attr
+                  zi.create_system = info.create_system
+                  zout.writestr(zi, data)
+              zout.close()
+          for dst, mode in [('v1-resign-only-source.apk','none'), ('v2-arsc-source.apk','arsc'), ('v3-dex-source.apk','dex'), ('v4-assets-source.apk','assets'), ('v5-full-source.apk','all')]:
+              rewrite(dst, mode)
+              print('built', dst)
+          PY
+
+      - name: 设置 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 对齐并签名
+        env:
+          WANLEGETI_KEYSTORE_B64: ${{ secrets.WANLEGETI_KEYSTORE_B64 }}
+          WANLEGETI_KEYSTORE_PASS: ${{ secrets.WANLEGETI_KEYSTORE_PASS }}
+        run: |
+          set -e
+          echo "$WANLEGETI_KEYSTORE_B64" | base64 -d > keystore.p12
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* 2>/dev/null | sort -V | tail -1)
+          echo "build-tools: $BT"
+          for f in v1-resign-only v2-arsc v3-dex v4-assets v5-full; do
+            "$BT/zipalign" -f -p 4 "$f-source.apk" "$f-aligned.apk"
+          done
+          for f in v1-resign-only v2-arsc v3-dex v4-assets; do
+            "$BT/apksigner" sign --ks keystore.p12 --ks-pass "pass:$WANLEGETI_KEYSTORE_PASS" --key-pass "pass:$WANLEGETI_KEYSTORE_PASS" --ks-key-alias wanlegeti --out "$f.apk" "$f-aligned.apk"
+            echo "== verify $f"
+            "$BT/apksigner" verify -v "$f.apk" | grep -E "^Verifies|v1 scheme|v2 scheme|v3 scheme" || true
+          done
+          "$BT/apksigner" sign --ks keystore.p12 --ks-pass "pass:$WANLEGETI_KEYSTORE_PASS" --key-pass "pass:$WANLEGETI_KEYSTORE_PASS" --ks-key-alias wanlegeti --v3-signing-enabled false --out v5-full.apk v5-full-aligned.apk
+          echo "== verify v5-full"
+          "$BT/apksigner" verify -v v5-full.apk | grep -E "^Verifies|v1 scheme|v2 scheme|v3 scheme" || true
+          sha256sum v1-resign-only.apk v2-arsc.apk v3-dex.apk v4-assets.apk v5-full.apk
+
+      - name: 上传到 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=bisect-apk
+          REPO=eslxxx/StudyOnTV
+          if ! gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$REPO" -t "闪退排查测试包" -n "v1 只重签 / v2 只改 arsc / v3 只改 dex / v4 只改 assets / v5 全改仅 v1+v2 签名"
+          fi
+          gh release upload "$TAG" -R "$REPO" v1-resign-only.apk v2-arsc.apk v3-dex.apk v4-assets.apk v5-full.apk --clobber
