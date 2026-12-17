@@ -20,7 +20,7 @@ jobs:
       - name: 替换应用名称（等长字节替换）
         run: |
           python3 - <<'PY'
-          import zipfile
+          import zipfile, hashlib, struct, zlib
 
           SRC = 'official.apk'
           DST = 'renamed.apk'
@@ -51,6 +51,11 @@ jobs:
                   data = apply(data, pairs_zh + pair_brand)
               elif name.endswith('.dex'):
                   data = apply(data, pairs_zh)
+                  if data != before:
+                      buf = bytearray(data)
+                      buf[12:32] = hashlib.sha1(bytes(buf[32:])).digest()
+                      struct.pack_into('<I', buf, 8, zlib.adler32(bytes(buf[12:])) & 0xffffffff)
+                      data = bytes(buf)
               elif name.startswith('assets/admin/'):
                   if name.endswith(('.json', '.html', '.js', '.css', '.webmanifest', '.txt')):
                       data = apply(data, pairs_zh)
