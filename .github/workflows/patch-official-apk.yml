@@ -98,7 +98,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TAG=patch-official
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" -t "官方 APK 改名重签（玩了个题）" -n "基于官方 v0.6.8 Mobile APK 改名并重签"
+          REPO=eslxxx/StudyOnTV
+          if ! gh release view "$TAG" -R "$REPO" >/dev/null 2>&1; then
+            gh release create "$TAG" -R "$REPO" -t "官方 APK 改名重签（玩了个题）" -n "基于官方 v0.6.8 Mobile APK 改名并重签"
           fi
-          gh release upload "$TAG" wanlegeti-official-mobile-v0.6.8.apk --clobber
+          gh release upload "$TAG" -R "$REPO" wanlegeti-official-mobile-v0.6.8.apk --clobber
