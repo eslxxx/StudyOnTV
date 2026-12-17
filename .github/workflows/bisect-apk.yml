@@ -1,6 +1,8 @@
 name: APK 二分排查（定位闪退原因）
 
 on:
+  push:
+    branches: ['bisect-apk']
   workflow_dispatch:
 
 permissions:
