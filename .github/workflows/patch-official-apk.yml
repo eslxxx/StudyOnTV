@@ -1,0 +1,104 @@
+name: 基于官方 APK 改名重签
+
+on:
+  push:
+    branches: ['custom/patch-official']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 下载官方 APK 并校验 SHA256
+        run: |
+          curl -sSL --retry 3 -o official.apk "https://github.com/chadyi/StudyOnTV/releases/download/v0.6.8/StudyOnTV-Mobile-v0.6.8.apk"
+          echo "3ff0ba8a316021f3490d654935f5e563b3687d3058c652389684101da8d88d3b  official.apk" | sha256sum -c -
+
+      - name: 替换应用名称（等长字节替换）
+        run: |
+          python3 - <<'PY'
+          import zipfile
+
+          SRC = 'official.apk'
+          DST = 'renamed.apk'
+          pairs_zh = [('题了个题', '玩了个题'), ('題了個題', '玩了個題')]
+          pair_brand = [('StudyOnTV', 'WanLeGeTi')]
+
+          def apply(data, pairs):
+              for old, new in pairs:
+                  for enc in ('utf-8', 'utf-16le'):
+                      ob = old.encode(enc)
+                      nb = new.encode(enc)
+                      assert len(ob) == len(nb)
+                      data = data.replace(ob, nb)
+              return data
+
+          zin = zipfile.ZipFile(SRC)
+          zout = zipfile.ZipFile(DST, 'w')
+          count = 0
+          for info in zin.infolist():
+              name = info.filename
+              if name.startswith('META-INF/') and name.upper().endswith(('.SF', '.RSA', '.DSA', '.EC', '.MF')):
+                  continue
+              if name.endswith('/'):
+                  continue
+              data = zin.read(name)
+              before = data
+              if name == 'resources.arsc':
+                  data = apply(data, pairs_zh + pair_brand)
+              elif name.endswith('.dex'):
+                  data = apply(data, pairs_zh)
+              elif name.startswith('assets/admin/'):
+                  if name.endswith(('.json', '.html', '.js', '.css', '.webmanifest', '.txt')):
+                      data = apply(data, pairs_zh)
+              elif name.startswith('assets/') and name.endswith(('.json', '.html', '.js', '.css', '.webmanifest', '.txt')):
+                  data = apply(data, pairs_zh + pair_brand)
+              if data != before:
+                  count += 1
+              zi = zipfile.ZipInfo(name, date_time=info.date_time)
+              zi.compress_type = info.compress_type
+              zi.external_attr = info.external_attr
+              zi.internal_attr = info.internal_attr
+              zi.create_system = info.create_system
+              zout.writestr(zi, data)
+          zout.close()
+          print('patched entries:', count)
+          PY
+
+      - name: 设置 JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: 对齐并重签 APK
+        env:
+          WANLEGETI_KEYSTORE_B64: ${{ secrets.WANLEGETI_KEYSTORE_B64 }}
+          WANLEGETI_KEYSTORE_PASS: ${{ secrets.WANLEGETI_KEYSTORE_PASS }}
+        run: |
+          set -e
+          echo "$WANLEGETI_KEYSTORE_B64" | base64 -d > keystore.p12
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* 2>/dev/null | sort -V | tail -1)
+          if [ -z "$BT" ] || [ ! -x "$BT/apksigner" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;35.0.0" >/dev/null || true
+            BT=$(ls -d "$ANDROID_HOME"/build-tools/* 2>/dev/null | sort -V | tail -1)
+          fi
+          echo "build-tools: $BT"
+          "$BT/zipalign" -f -p 4 renamed.apk aligned.apk
+          "$BT/apksigner" sign --ks keystore.p12 --ks-pass "pass:$WANLEGETI_KEYSTORE_PASS" --key-pass "pass:$WANLEGETI_KEYSTORE_PASS" --ks-key-alias wanlegeti --out wanlegeti-official-mobile-v0.6.8.apk aligned.apk
+          "$BT/apksigner" verify --print-certs wanlegeti-official-mobile-v0.6.8.apk
+          "$BT/aapt2" dump badging wanlegeti-official-mobile-v0.6.8.apk | grep -E "^package:|^application-label" | head -20
+          sha256sum wanlegeti-official-mobile-v0.6.8.apk
+
+      - name: 上传到 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG=patch-official
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" -t "官方 APK 改名重签（玩了个题）" -n "基于官方 v0.6.8 Mobile APK 改名并重签"
+          fi
+          gh release upload "$TAG" wanlegeti-official-mobile-v0.6.8.apk --clobber
